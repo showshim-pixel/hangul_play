@@ -2,7 +2,7 @@
   "id": "/hangul_play/dictation/",
   "name": "반짝 받아쓰기",
   "short_name": "받아쓰기",
-  "description": "단어를 무작위로 다섯 번씩 읽어 주고, 한 페이지에서 채점하는 어린이 받아쓰기 앱",
+  "description": "부모님이 직접 단어를 읽어 주고, 한 화면에서 바로 채점하는 어린이 받아쓰기 앱",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/hangul_play/dictation/",

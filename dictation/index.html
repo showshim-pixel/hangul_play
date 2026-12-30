@@ -19,7 +19,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* ============================================================
-   반짝 받아쓰기 — sky-blue & cream stationery notebook look
+   반짝 받아쓰기 v2 — sky-blue & cream stationery notebook look
+   (부모님 낭독 · 한 화면 채점 시트)
    ============================================================ */
 :root {
   --bg: #F6FAFF;
@@ -70,7 +71,7 @@ body {
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; padding: 0; touch-action: manipulation; }
 button:disabled { cursor: default; }
-button, .btn, .chip, .pill-btn, .seg-btn, .toggle-row, .mark-btn, .tab-btn, .restore-btn, .del-btn, .hist-del, .hist-main, .sess-pill {
+button, .btn, .chip, .pill-btn, .toggle-row, .mark-btn, .tab-btn, .restore-btn, .del-btn, .hist-del, .hist-main {
   transition: transform .12s ease-out, background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, opacity .15s ease-out;
 }
 button:active:not(:disabled) { transform: scale(.97); }
@@ -401,7 +402,7 @@ button:active:not(:disabled) { transform: scale(.97); }
 .clear-confirm p { margin: 0; font-weight: 700; font-size: 15px; color: var(--coral-dark); text-align: center; }
 .confirm-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 
-/* ---------- tab 2 · 받아쓰기 setup ---------- */
+/* ---------- tab 2 · 시험 보기 setup ---------- */
 .pool-band {
   display: flex;
   align-items: center;
@@ -467,6 +468,7 @@ button:active:not(:disabled) { transform: scale(.97); }
   padding: 8px 12px;
   font-weight: 700;
 }
+.inline-note.hide { display: none; }
 
 .review-card { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
 .toggle-row {
@@ -506,61 +508,6 @@ button:active:not(:disabled) { transform: scale(.97); }
 .toggle-row.on .switch { background: var(--primary); }
 .toggle-row.on .switch::after { transform: translateX(22px); }
 
-.settings-card { display: flex; flex-direction: column; gap: 16px; }
-.set-block { display: flex; flex-direction: column; gap: 8px; }
-.set-label { font-size: 14px; font-weight: 800; color: var(--muted); }
-.seg { display: flex; gap: 8px; flex-wrap: wrap; }
-.seg.col { flex-direction: column; }
-.seg-btn {
-  flex: 1 1 0;
-  min-width: 68px;
-  min-height: 52px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  padding: 8px 4px;
-  border-radius: 16px;
-  background: var(--sky-pale);
-  border: 1.5px solid var(--line-strong);
-  color: var(--primary-deep);
-  font-weight: 800;
-  font-size: 16px;
-  line-height: 1.2;
-  text-align: center;
-}
-.seg-btn small { font-size: 12px; font-weight: 700; opacity: .82; }
-.seg-btn.active { background: var(--primary-dark); border-color: var(--primary-dark); color: #FFFFFF; }
-.seg.col .seg-btn {
-  flex: none;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  width: 100%;
-  padding: 10px 16px;
-  text-align: left;
-  min-height: 56px;
-  gap: 2px;
-}
-
-.tts-row { display: flex; flex-direction: column; gap: 10px; }
-.tts-btn { width: 100%; min-height: 52px; }
-.tts-note {
-  margin: 0;
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: var(--cream);
-  border: 1.5px dashed #E8D08C;
-  color: #6F4F0C;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
 .start-btn {
   width: 100%;
   min-height: 60px;
@@ -570,150 +517,83 @@ button:active:not(:disabled) { transform: scale(.97); }
   font-size: 21px;
   letter-spacing: .01em;
 }
+.howto-note {
+  margin: 12px 4px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 
-/* ---------- tab 2 · 받아쓰기 active ---------- */
-.test-top {
+/* ---------- tab 2 · 시험 채점 시트 (한 화면) ---------- */
+.sheet-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 4px 2px 10px;
+  margin: 4px 2px 8px;
 }
 .q-counter {
   font-family: Jua, Pretendard, sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   color: var(--ink);
   white-space: nowrap;
   line-height: 1.1;
 }
-.q-counter b { font-weight: 400; font-size: 33px; color: var(--primary-dark); }
-.progress { height: 12px; border-radius: 999px; background: #D9E7F6; overflow: hidden; margin-bottom: 14px; }
-.progress span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #6FB1E8, var(--primary));
-  border-radius: 999px;
-  transition: width .25s ease-out;
+.q-counter b { font-weight: 400; font-size: 31px; color: var(--primary-dark); }
+
+.parent-badge {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1.5px dashed #E8D08C;
+  color: #6F4F0C;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
 }
 
-.blind-card {
-  position: relative;
-  background: var(--paper);
-  border: 2px solid var(--line-strong);
-  border-radius: 28px;
-  min-height: 220px;
+.sheet-summary {
+  position: sticky;
+  top: 6px;
+  z-index: 20;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 34px 18px 18px;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 0 rgba(43, 108, 176, .10);
-  overflow: hidden;
-}
-.blind-card::before {
-  content: '';
-  position: absolute;
-  top: 11px;
-  left: 50%;
-  width: 92px;
-  height: 20px;
-  transform: translateX(-50%) rotate(-2.5deg);
-  background: rgba(255, 214, 107, .8);
-  border-left: 2px dotted rgba(255, 255, 255, .85);
-  border-right: 2px dotted rgba(255, 255, 255, .85);
-  border-radius: 3px;
-}
-.blind-dots {
-  font-family: Jua, Pretendard, sans-serif;
-  font-size: 56px;
-  letter-spacing: 18px;
-  padding-left: 18px;
-  line-height: 1;
-  color: var(--primary);
-}
-.repeat-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 16px; }
-.repeat-dots { display: flex; gap: 14px; align-items: center; }
-.repeat-dots i {
-  display: block;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #FFFFFF;
-  border: 3px solid var(--line-strong);
-}
-.repeat-dots i.on { background: var(--primary); border-color: var(--primary); }
-.repeat-dots i.cur { background: var(--primary-soft); border-color: var(--primary); animation: dotPulse 1s ease-in-out infinite; }
-@keyframes dotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
-.repeat-label {
-  font-family: Jua, Pretendard, sans-serif;
-  font-size: 24px;
-  line-height: 1.1;
-  color: var(--primary-dark);
-  font-variant-numeric: tabular-nums;
-}
-.repeat-status { min-height: 24px; font-size: 16px; font-weight: 700; color: var(--muted); text-align: center; }
-
-.test-controls { display: flex; flex-direction: column; gap: 10px; }
-.ctl-row { display: flex; gap: 10px; }
-.ctl-row .btn { flex: 1; min-height: 56px; font-size: 16px; padding: 10px 8px; }
-.ctl-row .btn.primary { flex: 1.25; }
-.btn.pulse-cta { animation: ctaPulse 1.25s ease-in-out infinite; }
-@keyframes ctaPulse {
-  0%, 100% { box-shadow: 0 3px 0 rgba(31, 79, 128, .28), 0 0 0 0 rgba(59, 130, 196, .35); }
-  50% { box-shadow: 0 3px 0 rgba(31, 79, 128, .28), 0 0 0 9px rgba(59, 130, 196, 0); }
-}
-
-/* ---------- tab 3 · 채점·기록 ---------- */
-.sess-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.sess-pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: #FFFFFF;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .97);
   border: 1.5px solid var(--line-strong);
-  color: var(--muted);
-  font-weight: 800;
-  font-size: 15px;
-  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(43, 108, 176, .10);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
-.sess-pill.active { background: var(--primary-dark); border-color: var(--primary-dark); color: #FFFFFF; }
-
-.summary-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: linear-gradient(180deg, #FFFFFF, #F2F8FF);
-}
-.summary-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.score-big {
-  font-family: Jua, Pretendard, sans-serif;
-  font-size: 44px;
-  line-height: 1.05;
-  color: var(--primary-dark);
-}
-.score-big.perfect { color: #B05E00; }
-.cheer {
+.sheet-summary b { font-size: 19px; }
+.ss-main b { color: var(--primary-dark); }
+.ss-ok { color: var(--mint-dark); }
+.ss-bad { color: var(--coral-dark); }
+.ss-dot { color: var(--faint); }
+.saved-chip {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
-  background: #FFF3D1;
-  color: #6E4A00;
+  background: var(--mint);
+  color: var(--mint-dark);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 4px 10px;
+  font-size: 13px;
   font-weight: 800;
-  font-size: 15px;
   white-space: nowrap;
 }
-.summary-line { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.45; }
-.summary-line .ok { color: var(--mint-dark); }
-.summary-line .bad { color: var(--coral-dark); }
-.summary-sub { margin: 0; font-size: 13px; color: var(--muted); }
-.retest-btn { width: 100%; min-height: 54px; margin-top: 6px; }
 
-.grade-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.grade-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .grade-row {
   display: flex;
   align-items: center;
@@ -726,22 +606,6 @@ button:active:not(:disabled) { transform: scale(.97); }
 }
 .grade-row.is-ok { background: var(--mint); border-color: var(--mint-line); }
 .grade-row.is-wrong { background: var(--coral); border-color: var(--coral-line); }
-.grade-num {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--sky-pale);
-  color: var(--primary-dark);
-  font-weight: 800;
-  font-size: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-variant-numeric: tabular-nums;
-}
-.grade-row.is-ok .grade-num { background: #CFF0E3; color: var(--mint-dark); }
-.grade-row.is-wrong .grade-num { background: #FFD6D6; color: var(--coral-dark); }
 .grade-word-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
 .grade-word {
   font-family: Jua, Pretendard, sans-serif;
@@ -749,6 +613,10 @@ button:active:not(:disabled) { transform: scale(.97); }
   line-height: 1.2;
   color: var(--ink);
   overflow-wrap: anywhere;
+}
+.sheet-no {
+  color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
 }
 .streak-mini {
   display: inline-flex;
@@ -782,42 +650,71 @@ button:active:not(:disabled) { transform: scale(.97); }
 .mark-btn.ok.active { background: var(--mint); border-color: #3E9F7A; box-shadow: inset 0 0 0 2px #3E9F7A; }
 .mark-btn.wrong.active { background: var(--coral); border-color: #E05252; box-shadow: inset 0 0 0 2px #E05252; }
 
-.history-wrap { margin-top: 4px; }
-.history-head {
+.sheet-warn { margin-bottom: 10px; }
+.sheet-actions { display: flex; gap: 8px; margin-top: 4px; }
+.sheet-actions .btn { flex: 1; min-height: 54px; padding: 10px 8px; font-size: 15.5px; }
+.sheet-actions #save-btn { flex: 1.35; }
+
+.summary-card {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 2px 8px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--muted);
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(180deg, #FFFFFF, #F2F8FF);
 }
+.saved-card { margin-bottom: 8px; }
+.summary-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.score-big {
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--primary-dark);
+}
+.score-big.perfect { color: #B05E00; }
+.cheer {
+  display: inline-flex;
+  align-items: center;
+  background: #FFF3D1;
+  color: #6E4A00;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.summary-line { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.summary-line .ok { color: var(--mint-dark); }
+.summary-line .bad { color: var(--coral-dark); }
+.retest-btn { width: 100%; min-height: 54px; margin-top: 6px; }
+.saved-actions { display: flex; gap: 8px; margin-top: 2px; }
+.saved-actions .btn { flex: 1; min-height: 48px; padding: 8px 6px; font-size: 15px; }
+
+/* ---------- tab 3 · 기록 ---------- */
 .hist-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .hist-row {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
   background: #FFFFFF;
   border: 1.5px solid var(--line);
   border-radius: 16px;
-  padding: 4px 6px 4px 4px;
 }
-.hist-row.selected { border-color: var(--primary); background: #F4FAFF; }
+.hist-card.open { border-color: var(--primary); background: #F4FAFF; }
+.hist-head { display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 4px; }
 .hist-main {
   flex: 1;
   min-width: 0;
-  min-height: 48px;
+  min-height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4px 8px;
-  flex-wrap: wrap;
   padding: 6px 10px;
   text-align: left;
   border-radius: 12px;
 }
+.hist-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hist-date { font-weight: 800; font-size: 15px; color: var(--ink); }
 .hist-meta { font-size: 13px; font-weight: 600; color: var(--muted); }
+.hist-chev { flex: none; font-size: 12px; color: var(--muted); padding: 0 4px; }
 .hist-del {
   flex: none;
   width: 44px;
@@ -829,8 +726,35 @@ button:active:not(:disabled) { transform: scale(.97); }
   align-items: center;
   justify-content: center;
 }
-.hist-confirm { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 8px; }
+.hist-confirm { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 10px; }
 .hist-confirm span { font-size: 14px; font-weight: 700; color: var(--coral-dark); }
+.hist-detail { padding: 6px 12px 12px; border-top: 1.5px dashed var(--line); }
+.hist-words { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.hist-word-row { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 2px 0; }
+.hist-word-row + .hist-word-row { border-top: 1px dashed var(--line); }
+.hist-word-no {
+  flex: none;
+  width: 22px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.hist-word {
+  flex: 1;
+  min-width: 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.hist-mark { flex: none; width: 30px; text-align: center; font-size: 22px; line-height: 1; }
+.hist-mark.ok { color: var(--mint-dark); }
+.hist-mark.wrong { color: var(--coral-dark); }
+.hist-mark.none { color: var(--faint); }
+.hist-detail .retest-btn { margin-top: 10px; }
 
 /* ---------- bottom tab bar ---------- */
 .tabbar {
@@ -932,48 +856,38 @@ button:active:not(:disabled) { transform: scale(.97); }
   .switch { width: 58px; height: 33px; }
   .switch::after { width: 27px; height: 27px; }
   .toggle-row.on .switch::after { transform: translateX(25px); }
-  .settings-card { gap: 12px; }
-  .set-label { font-size: 15px; }
-  .seg-btn { min-height: 56px; font-size: 19px; }
-  .seg-btn small { font-size: 13px; }
-  .seg.col .seg-btn { flex-direction: row; justify-content: space-between; gap: 10px; min-height: 54px; padding: 8px 18px; }
-  .tts-btn { min-height: 54px; font-size: 19px; }
-  .tts-note { font-size: 15px; padding: 12px 16px; }
   .start-btn { min-height: 64px; font-size: 25px; border-radius: 22px; }
+  .howto-note { font-size: 15px; }
 
-  .test-top { margin: 10px 4px 14px; }
-  .q-counter { font-size: 36px; }
-  .q-counter b { font-size: 48px; }
+  .sheet-top { margin: 8px 4px 10px; }
+  .q-counter { font-size: 32px; }
+  .q-counter b { font-size: 42px; }
   .btn.tiny { font-size: 17px; min-height: 48px; }
-  .progress { height: 14px; margin-bottom: 20px; }
-  .blind-card { min-height: 430px; padding: 58px 32px 30px; gap: 26px; margin-bottom: 22px; }
-  .blind-card::before { width: 120px; height: 24px; top: 14px; }
-  .blind-dots { font-size: 96px; letter-spacing: 34px; padding-left: 34px; }
-  .repeat-panel { gap: 12px; margin-bottom: 22px; }
-  .repeat-dots { gap: 20px; }
-  .repeat-dots i { width: 44px; height: 44px; border-width: 4px; }
-  .repeat-label { font-size: 38px; }
-  .repeat-status { font-size: 22px; min-height: 32px; }
-  .test-controls { gap: 12px; }
-  .ctl-row { gap: 12px; }
-  .ctl-row .btn { min-height: 72px; font-size: 23px; padding: 12px 12px; }
-
-  .sess-pill { font-size: 17px; min-height: 48px; padding: 10px 18px; }
+  .parent-badge { font-size: 15px; padding: 10px 16px; margin-bottom: 12px; }
+  .sheet-summary { top: 8px; font-size: 19px; padding: 12px 18px; margin-bottom: 14px; }
+  .sheet-summary b { font-size: 23px; }
+  .saved-chip { font-size: 15px; padding: 5px 12px; }
+  .grade-list { gap: 12px; }
+  .grade-row { min-height: 92px; padding: 12px 12px 12px 20px; gap: 14px; }
+  .grade-word { font-size: 36px; }
+  .streak-mini { font-size: 15px; }
+  .mark-btn { width: 68px; height: 68px; font-size: 36px; border-radius: 20px; }
+  .sheet-actions { gap: 12px; }
+  .sheet-actions .btn { min-height: 62px; font-size: 20px; padding: 12px 12px; }
   .score-big { font-size: 58px; }
   .cheer { font-size: 18px; padding: 8px 16px; }
   .summary-line { font-size: 20px; }
-  .summary-sub { font-size: 15px; }
   .retest-btn { min-height: 62px; font-size: 20px; }
-  .grade-row { min-height: 92px; padding: 12px 12px 12px 20px; gap: 14px; }
-  .grade-word { font-size: 36px; }
-  .grade-num { width: 36px; height: 36px; font-size: 17px; }
-  .streak-mini { font-size: 15px; }
-  .mark-btn { width: 68px; height: 68px; font-size: 36px; border-radius: 20px; }
-  .history-head { font-size: 17px; }
-  .hist-main { min-height: 54px; }
+  .saved-actions .btn { min-height: 54px; font-size: 18px; }
+
   .hist-date { font-size: 17px; }
   .hist-meta { font-size: 15px; }
+  .hist-main { min-height: 58px; }
   .hist-del { width: 48px; height: 48px; font-size: 20px; }
+  .hist-word-row { min-height: 46px; }
+  .hist-word { font-size: 26px; }
+  .hist-word-no { font-size: 15px; width: 26px; }
+  .hist-mark { font-size: 26px; width: 36px; }
 
   .tabbar-inner { padding: 10px 16px 12px; }
   .tab-btn { font-size: 15px; min-height: 64px; }
@@ -1004,12 +918,12 @@ button:active:not(:disabled) { transform: scale(.97); }
       <span>단어장</span>
     </button>
     <button class="tab-btn" type="button" data-tab="test" role="tab" aria-selected="false">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10.5" y="3.6" width="7" height="12.4" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6.5 13.5 a7.5 7.5 0 0 0 15 0 M14 21 V24.6 M9.5 24.6 H18.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <span>받아쓰기</span>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 7.5 H16 M5 13 H12.5 M5 18.5 H10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M17.2 19.6 L23 13.8 L26 16.8 L20.2 22.6 L16.2 23.6 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>시험 보기</span>
     </button>
     <button class="tab-btn" type="button" data-tab="grade" role="tab" aria-selected="false">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 5.5 H22 V22.5 H6 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9.5 13.8 L12.9 17.2 L18.8 10.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>채점·기록</span>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 8.6 V14 L17.6 16.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>기록</span>
     </button>
   </div>
 </nav>
@@ -1017,9 +931,10 @@ button:active:not(:disabled) { transform: scale(.97); }
 
 <script>
 /* ============================================================
-   반짝 받아쓰기 (dictation app) v1.0.0
-   - 단어장 · 받아쓰기(무작위 5번 반복 읽기) · 채점·기록
-   - 저장 열쇠는 전부 dc_ 접두사 (dc_words / dc_history / dc_resets / dc_settings)
+   반짝 받아쓰기 (dictation app) v2.0.0 — 부모님 낭독 모드
+   - 단어장 · 시험 보기 · 기록
+   - 음성 재생 없음: 부모님이 화면의 단어를 직접 읽어 주고, 한 화면에서 ⭕/❌로 채점해요
+   - 저장 열쇠는 v1과 그대로 호환: dc_words / dc_history / dc_resets / dc_settings / dc_tab
    - 3연속 통과(⭕)한 단어는 ‘👑 마스터’가 되어 무작위 출제에서 빠진다
    ============================================================ */
 (function () {
@@ -1033,36 +948,25 @@ button:active:not(:disabled) { transform: scale(.97); }
   };
   var DEFAULT_WORDS = ['사과', '바나나', '무지개', '구름', '별빛', '토끼', '강아지', '나비', '우산', '가족'];
   var MAX_HISTORY = 30;
-  var READS_PER_WORD = 5;
   var MASTER_STREAK = 3;
-  var SPEEDS = [
-    { v: 0.7, label: '천천히', sub: '0.7x' },
-    { v: 0.85, label: '보통', sub: '0.85x' },
-    { v: 1.0, label: '빠르게', sub: '1.0x' }
-  ];
-  var GAPS = [2, 3, 5, 8];
-  var AUTO_DELAY_MS = 1200;
-  var FAKE_SPEAK_MS = 900;
-  var VOICE_TEST_TEXT = '안녕하세요, 받아쓰기를 시작할게요!';
-  var VERSION = '1.0.0';
+  var QUICK_COUNTS = [5, 10, 15];
+  var VERSION = '2.0.0';
 
   var state = {
     words: [],
     wordsStored: false,
     history: [],
     resets: {},
-    settings: { speed: 0.85, gap: 3, advance: 'manual' },
     setupCount: null,          // null = ‘전체’(출제 가능한 수 전체), 숫자/문자열 = 사용자가 정한 수
     includeMastered: false,    // 제외된 단어도 포함해서 복습하기
-    retestOnly: false,         // 틀린 단어만 출제
     wordFilter: 'all',         // 'active' | 'mastered' | 'all'
     wordQuery: '',
     draft: '',
-    activeTab: 'words',
-    viewSessionId: null,
+    activeTab: 'words',        // 'words' | 'test' | 'grade'
     confirmClear: false,
     confirmDelSession: null,
-    test: null
+    expandedSessionId: null,
+    test: null                 // { words:[], marks:[], pool:[], count, createdAt, saved, savedId, warn }
   };
 
   // ---------- small utils ----------
@@ -1166,9 +1070,7 @@ button:active:not(:disabled) { transform: scale(.97); }
     state.resets = (r && typeof r === 'object' && !Array.isArray(r)) ? r : {};
     var st = readJSON(KEYS.settings);
     if (st && typeof st === 'object') {
-      for (var k = 0; k < SPEEDS.length; k++) if (SPEEDS[k].v === st.speed) state.settings.speed = st.speed;
-      if (GAPS.indexOf(st.gap) >= 0) state.settings.gap = st.gap;
-      if (st.advance === 'auto' || st.advance === 'manual') state.settings.advance = st.advance;
+      // v1의 speed/gap/advance 값이 남아 있어도 무시하고 count만 읽는다.
       if (typeof st.count === 'number' && st.count > 0 && Math.floor(st.count) === st.count) state.setupCount = st.count;
     }
     try {
@@ -1192,7 +1094,7 @@ button:active:not(:disabled) { transform: scale(.97); }
     storageSet(KEYS.resets, JSON.stringify(state.resets));
   }
   function saveSettings() {
-    var o = { speed: state.settings.speed, gap: state.settings.gap, advance: state.settings.advance };
+    var o = {};
     var n = Number(state.setupCount);
     if (state.setupCount !== null && state.setupCount !== '' && isFinite(n) && n > 0) o.count = Math.floor(n);
     storageSet(KEYS.settings, JSON.stringify(o));
@@ -1285,17 +1187,6 @@ button:active:not(:disabled) { transform: scale(.97); }
   }
 
   // ---------- pools for the test setup ----------
-  function lastWrongWords() {
-    // only the most recent test counts as '최근 시험'
-    var s = state.history[0];
-    if (!s || !s.words) return [];
-    var ws = [];
-    for (var j = 0; j < s.words.length; j++) {
-      if (s.marks[j] === 'wrong' && ws.indexOf(s.words[j]) < 0) ws.push(s.words[j]);
-    }
-    return ws.filter(function (w) { return state.words.indexOf(w) >= 0; });
-  }
-
   function eligiblePool() {
     var streaks = computeStreaks();
     var all = state.words.slice();
@@ -1304,18 +1195,13 @@ button:active:not(:disabled) { transform: scale(.97); }
       if ((streaks[all[i]] || 0) >= MASTER_STREAK) masteredCount++;
       else active.push(all[i]);
     }
-    var wrong = lastWrongWords();
-    var pool;
-    if (state.retestOnly && wrong.length) pool = wrong.slice();
-    else if (state.includeMastered) pool = all.slice();
-    else pool = active.slice();
+    var pool = state.includeMastered ? all.slice() : active.slice();
     return {
       pool: pool,
       eligibleCount: pool.length,
       activeCount: active.length,
       masteredCount: masteredCount,
-      total: all.length,
-      wrongWords: wrong
+      total: all.length
     };
   }
 
@@ -1337,148 +1223,13 @@ button:active:not(:disabled) { transform: scale(.97); }
 
   function successNote(info) {
     var n = effectiveCount(info);
-    if (state.retestOnly && info.wrongWords.length) {
-      return '최근 틀린 단어 ' + info.eligibleCount + '개 중에서 무작위로 ' + n + '개를 불러줘요.';
-    }
     if (state.includeMastered) {
-      return '전체 ' + info.eligibleCount + '개(제외됐던 ' + info.masteredCount + '개 포함) 중에서 무작위로 ' + n + '개를 불러줘요.';
+      return '전체 ' + info.eligibleCount + '개(제외됐던 ' + info.masteredCount + '개 포함) 중에서 무작위로 ' + n + '개를 뽑아요.';
     }
-    return '출제 중인 단어 ' + info.eligibleCount + '개 중에서 무작위로 ' + n + '개를 불러줘요.';
+    return '출제 중인 단어 ' + info.eligibleCount + '개 중에서 무작위로 ' + n + '개를 뽑아요.';
   }
 
-  // ---------- speech (Web Speech API + safe fallback) ----------
-  var speakToken = 0;
-
-  function ttsSupported() {
-    return !!(typeof window !== 'undefined' && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
-  }
-  function getVoices() {
-    if (!ttsSupported()) return [];
-    try { return window.speechSynthesis.getVoices() || []; } catch (e) { return []; }
-  }
-  function pickKoreanVoice() {
-    var vs = getVoices();
-    var best = null, bestScore = -1;
-    for (var i = 0; i < vs.length; i++) {
-      var v = vs[i];
-      var lang = String(v && v.lang || '').replace('_', '-').toLowerCase();
-      if (lang.indexOf('ko') !== 0) continue;
-      var sc = 0;
-      if (lang === 'ko-kr') sc += 4; else sc += 2;
-      if (v.localService) sc += 1;
-      var name = String(v.name || '');
-      if (/google/i.test(name)) sc += 3;
-      if (/samsung|삼성/i.test(name)) sc += 2;
-      if (v.default) sc += 1;
-      if (sc > bestScore) { bestScore = sc; best = v; }
-    }
-    return best;
-  }
-  function ttsState() {
-    if (!ttsSupported()) return 'unsupported';
-    var vs = getVoices();
-    if (!vs.length) return 'empty';
-    for (var i = 0; i < vs.length; i++) {
-      var lang = String(vs[i] && vs[i].lang || '').replace('_', '-').toLowerCase();
-      if (lang.indexOf('ko') === 0) return 'ok';
-    }
-    return 'noko';
-  }
-  function ttsNoteHTML() {
-    var s = ttsState();
-    if (s === 'ok') return '';
-    var lead = s === 'unsupported'
-      ? '이 화면에서는 소리 재생 기능을 찾지 못했어요.'
-      : '지금 기기에서 한국어 읽기 음성을 찾지 못했어요.';
-    return '<p class="tts-note" id="tts-note">🔈 ' + lead + ' 이 화면에서 소리가 안 나면 안드로이드 패드 Chrome 웹 주소로 열면 또박또박 잘 들려요!</p>';
-  }
-
-  function initTTS() {
-    if (!ttsSupported()) return;
-    try {
-      window.speechSynthesis.getVoices();
-      var onChanged = function () {
-        if (state.activeTab === 'test' && !state.test) {
-          var n = byId('tts-note');
-          var note = ttsNoteHTML();
-          // re-render setup only when the note visibility would change
-          if ((note === '') !== (n === null)) render();
-        }
-      };
-      if (typeof window.speechSynthesis.addEventListener === 'function') {
-        window.speechSynthesis.addEventListener('voiceschanged', onChanged);
-      } else {
-        window.speechSynthesis.onvoiceschanged = onChanged;
-      }
-    } catch (e) { /* ignore */ }
-  }
-
-  function voiceTest() {
-    if (!ttsSupported()) {
-      toast('이 화면에서는 소리가 나지 않아요. 아래 안내를 확인해 주세요.');
-      render();
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      var u = new window.SpeechSynthesisUtterance(VOICE_TEST_TEXT);
-      u.lang = 'ko-KR';
-      u.rate = state.settings.speed;
-      u.pitch = 1.0;
-      var v = pickKoreanVoice();
-      if (v) u.voice = v;
-      window.speechSynthesis.speak(u);
-      if (ttsState() === 'ok') toast('소리를 냈어요! 잘 들리나요?');
-      else toast('소리를 보내 봤어요. 안 들리면 아래 안내를 확인해 주세요.');
-    } catch (e) {
-      toast('소리를 내지 못했어요. 아래 안내를 확인해 주세요.');
-    }
-  }
-
-  function estimateMs(text) {
-    return Math.max(1500, 1200 + String(text).length * 420 / state.settings.speed);
-  }
-
-  function cancelSpeaking() {
-    speakToken++;
-    clearT('tick');
-    clearT('speakFallback');
-    if (ttsSupported()) {
-      try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
-    }
-  }
-
-  function speakReading(text, done) {
-    var myToken = speakToken;
-    var finished = false;
-    function finish() {
-      if (finished) return;
-      finished = true;
-      if (myToken !== speakToken) return;
-      clearT('speakFallback');
-      done();
-    }
-    if (!ttsSupported()) {
-      setT('speakFallback', finish, FAKE_SPEAK_MS);
-      return;
-    }
-    try {
-      var u = new window.SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
-      u.rate = state.settings.speed;
-      u.pitch = 1.0;
-      var v = pickKoreanVoice();
-      if (v) u.voice = v;
-      u.onend = finish;
-      u.onerror = finish;
-      window.speechSynthesis.speak(u);
-      if (!finished) setT('speakFallback', finish, estimateMs(text));
-    } catch (e) {
-      setT('speakFallback', finish, FAKE_SPEAK_MS);
-    }
-  }
-
-  // ---------- test engine: 5 reads per word ----------
+  // ---------- sheet engine: one random draw, graded on one page ----------
   function shuffle(arr) {
     var a = arr.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -1488,213 +1239,136 @@ button:active:not(:disabled) { transform: scale(.97); }
     return a;
   }
 
-  function startTest(pool, count) {
-    if (!pool || !pool.length) { toast('출제할 단어가 없어요.'); return false; }
+  function makeSheet(pool, count) {
     var n = Math.min(count, pool.length);
     if (!(n >= 1)) n = pool.length;
     var picked = shuffle(pool).slice(0, n);
-    cancelSpeaking();
-    state.test = {
+    var marks = [];
+    for (var i = 0; i < picked.length; i++) marks.push(null);
+    return {
       words: picked,
-      index: 0,
-      readings: 0,
-      phase: 'idle',
-      pausedPhase: null,
-      gapLeft: 0,
-      startedAt: Date.now()
+      marks: marks,
+      pool: pool.slice(),
+      count: n,
+      createdAt: Date.now(),
+      saved: false,
+      savedId: null,
+      warn: ''
     };
+  }
+
+  function startSheet(pool, count) {
+    if (!pool || !pool.length) { toast('출제할 단어가 없어요.'); return false; }
+    state.test = makeSheet(pool, count);
     state.activeTab = 'test';
     rememberTab();
-    beginWord();
+    render();
     return true;
   }
 
-  function beginWord() {
-    var t = state.test;
-    if (!t) return;
-    cancelSpeaking();
-    t.readings = 0;
-    t.pausedPhase = null;
-    t.gapLeft = 0;
-    t.phase = 'idle';
-    beginReading();
+  function startFromSetup() {
+    var info = eligiblePool();
+    var err = countError(info);
+    if (err) { toast(err); return false; }
+    var n = effectiveCount(info);
+    saveSettings();
+    var ok = startSheet(info.pool, n);
+    if (ok) toast(n + '개 단어를 뽑았어요!');
+    return ok;
   }
 
-  function beginReading() {
+  function rerollSheet() {
     var t = state.test;
-    if (!t) return;
-    if (t.readings >= READS_PER_WORD) { afterFive(); return; }
-    t.phase = 'speaking';
+    if (!t) return false;
+    state.test = makeSheet(t.pool, t.count);
     render();
-    var token = speakToken;
-    var word = t.words[t.index];
-    speakReading(word, function () {
-      if (!state.test || state.test !== t) return;
-      if (token !== speakToken) return;
-      onReadingEnd();
-    });
+    toast('새 단어를 뽑았어요!');
+    return true;
   }
 
-  function onReadingEnd() {
-    var t = state.test;
-    if (!t) return;
-    t.readings = Math.min(READS_PER_WORD, t.readings + 1);
-    if (t.readings >= READS_PER_WORD) { afterFive(); return; }
-    t.phase = 'gap';
-    t.gapLeft = state.settings.gap;
-    render();
-    scheduleGap();
-  }
-
-  function scheduleGap() {
-    setT('tick', function () {
-      var t = state.test;
-      if (!t || t.phase !== 'gap') return;
-      t.gapLeft -= 1;
-      if (t.gapLeft <= 0) { beginReading(); }
-      else { render(); scheduleGap(); }
-    }, 1000);
-  }
-
-  function afterFive() {
-    var t = state.test;
-    if (!t) return;
-    if (state.settings.advance === 'auto' && t.index < t.words.length - 1) {
-      t.phase = 'auto';
-      render();
-      setT('tick', function () {
-        var tt = state.test;
-        if (!tt || tt.phase !== 'auto') return;
-        goNext();
-      }, AUTO_DELAY_MS);
-    } else {
-      t.phase = 'done';
-      render();
-    }
-  }
-
-  function goNext() {
-    var t = state.test;
-    if (!t) return;
-    if (t.index >= t.words.length - 1) { finishTest(); return; }
-    t.index += 1;
-    beginWord();
-  }
-
-  function goPrev() {
-    var t = state.test;
-    if (!t || t.index <= 0) return;
-    t.index -= 1;
-    beginWord();
-  }
-
-  function replayWord() {
+  function exitSheet() {
     if (!state.test) return;
-    beginWord();
-  }
-
-  function pauseTest() {
-    var t = state.test;
-    if (!t) return;
-    if (!(t.phase === 'speaking' || t.phase === 'gap' || t.phase === 'auto')) return;
-    t.pausedPhase = t.phase;
-    cancelSpeaking();
-    t.phase = 'paused';
+    state.test = null;
     render();
   }
 
-  function resumeTest() {
-    var t = state.test;
-    if (!t || t.phase !== 'paused') return;
-    var from = t.pausedPhase;
-    t.pausedPhase = null;
-    if (from === 'speaking' || from === 'idle') {
-      beginReading();
-    } else if (from === 'gap') {
-      t.phase = 'gap';
-      render();
-      scheduleGap();
-    } else if (from === 'auto') {
-      t.phase = 'auto';
-      render();
-      setT('tick', function () {
-        var tt = state.test;
-        if (!tt || tt.phase !== 'auto') return;
-        goNext();
-      }, AUTO_DELAY_MS);
-    } else {
-      t.phase = 'done';
-      render();
+  function sheetStats(t) {
+    var ok = 0, wrong = 0, total = t.words.length;
+    for (var i = 0; i < total; i++) {
+      if (t.marks[i] === 'ok') ok++;
+      else if (t.marks[i] === 'wrong') wrong++;
     }
-  }
-
-  function togglePause() {
-    var t = state.test;
-    if (!t) return;
-    if (t.phase === 'paused') resumeTest();
-    else pauseTest();
-  }
-
-  function readingView(t) {
-    var r = t.readings;
-    var cur = 0;
-    if (t.phase === 'speaking') cur = Math.min(READS_PER_WORD, r + 1);
-    else if (t.phase === 'paused' && t.pausedPhase === 'speaking') cur = Math.min(READS_PER_WORD, r + 1);
-    var shown = cur ? cur : Math.max(1, r);
-    return { cur: cur, shown: shown, done: r };
-  }
-
-  function statusText(t) {
-    if (t.phase === 'speaking') return '읽는 중...';
-    if (t.phase === 'gap') return t.gapLeft + '초 뒤 다시 읽어요...';
-    if (t.phase === 'auto') return '곧 다음 단어로 넘어가요...';
-    if (t.phase === 'paused') return '잠깐 멈췄어요. ‘▶ 계속’을 누르면 이어서 읽어요.';
-    if (t.phase === 'done') {
-      return t.index === t.words.length - 1
-        ? '5번 다 읽었어요! 다 썼으면 ‘채점하러 가기’를 눌러 주세요.'
-        : '5번 다 읽었어요! 다 썼으면 ‘다음 단어’를 누르세요.';
-    }
-    return '준비 중...';
-  }
-
-  function makeSession(words) {
-    var marks = [];
-    for (var i = 0; i < words.length; i++) marks.push(null);
+    var graded = ok + wrong;
     return {
-      id: newId(),
-      date: todayStr(),
-      createdAt: Date.now(),
-      words: words.slice(),
-      marks: marks
+      total: total, ok: ok, wrong: wrong,
+      ungraded: total - graded, graded: graded,
+      score: graded > 0 ? Math.round(ok / graded * 100) : null
     };
   }
 
-  function finishTest() {
+  function onMark(gi, which) {
     var t = state.test;
-    if (!t) return;
-    var words = t.words.slice(0, t.index + 1);
-    cancelSpeaking();
-    var s = makeSession(words);
+    if (!t || (which !== 'ok' && which !== 'wrong')) return;
+    if (gi < 0 || gi >= t.words.length) return;
+    var w = t.words[gi];
+    var before = t.saved ? (computeStreaks()[w] || 0) : 0;
+    t.marks[gi] = (t.marks[gi] === which) ? null : which;
+    t.warn = '';
+    if (t.saved) {
+      var s = findSession(t.savedId);
+      if (s) {
+        s.marks[gi] = t.marks[gi];
+        saveHistory();
+        var after = computeStreaks()[w] || 0;
+        if (after >= MASTER_STREAK && before < MASTER_STREAK) {
+          toast('👑 ‘' + w + '’ 3연속 통과! 이제 무작위 출제에서 빠져요!');
+        } else if (before >= MASTER_STREAK && after < MASTER_STREAK) {
+          toast('‘' + w + '’이(가) 다시 출제에 들어와요');
+        }
+      }
+    }
+    render();
+  }
+
+  function saveSheet() {
+    var t = state.test;
+    if (!t || t.saved) return false;
+    var stats = sheetStats(t);
+    if (stats.ungraded > 0) {
+      t.warn = '아직 ' + stats.ungraded + '개를 채점하지 않았어요. 모두 채점한 뒤 저장해 주세요.';
+      render();
+      return false;
+    }
+    var before = computeStreaks();
+    var s = {
+      id: newId(),
+      date: todayStr(),
+      createdAt: Date.now(),
+      words: t.words.slice(),
+      marks: t.marks.slice()
+    };
     state.history.unshift(s);
     if (state.history.length > MAX_HISTORY) state.history.length = MAX_HISTORY;
     saveHistory();
-    state.test = null;
-    state.viewSessionId = s.id;
-    state.activeTab = 'grade';
-    rememberTab();
+    t.saved = true;
+    t.savedId = s.id;
+    t.warn = '';
+    var after = computeStreaks();
+    var newly = [];
+    for (var i = 0; i < t.words.length; i++) {
+      var w = t.words[i];
+      if ((after[w] || 0) >= MASTER_STREAK && (before[w] || 0) < MASTER_STREAK && newly.indexOf(w) < 0) newly.push(w);
+    }
     render();
-    toast('시험을 마쳤어요! 이제 채점해 볼까요?');
+    if (newly.length) toast('👑 ‘' + newly[0] + '’ 3연속 통과! 이제 무작위 출제에서 빠져요!');
+    else toast('시험 결과를 저장했어요!');
+    return true;
   }
 
-  // ---------- grading ----------
+  // ---------- grading / history helpers ----------
   function findSession(id) {
     for (var i = 0; i < state.history.length; i++) if (state.history[i].id === id) return state.history[i];
     return null;
-  }
-  function viewingSession() {
-    var s = state.viewSessionId ? findSession(state.viewSessionId) : null;
-    if (!s) s = state.history.length ? state.history[0] : null;
-    return s;
   }
   function sessionStats(s) {
     var ok = 0, wrong = 0, total = s.words.length;
@@ -1708,42 +1382,38 @@ button:active:not(:disabled) { transform: scale(.97); }
       score: graded > 0 ? Math.round(ok / graded * 100) : null
     };
   }
-
-  function onMark(sid, gi, which) {
-    var s = findSession(sid);
-    if (!s || whichesInvalid(which)) return;
-    if (gi < 0 || gi >= s.words.length) return;
-    var w = s.words[gi];
-    var before = computeStreaks()[w] || 0;
-    s.marks[gi] = (s.marks[gi] === which) ? null : which;
-    var after = computeStreaks()[w] || 0;
-    saveHistory();
-    render();
-    if (after >= MASTER_STREAK && before < MASTER_STREAK) {
-      toast('👑 ‘' + w + '’ 3연속 통과! 이제 무작위 출제에서 빠져요!');
-    } else if (before >= MASTER_STREAK && after < MASTER_STREAK) {
-      toast('‘' + w + '’이(가) 다시 출제에 들어와요');
-    }
-  }
-  function whichesInvalid(which) { return which !== 'ok' && which !== 'wrong'; }
-
-  function retestWrong(sid) {
-    var s = findSession(sid) || viewingSession();
-    if (!s) return;
-    var wrong = [];
+  function wrongWordsOfSession(s) {
+    var ws = [];
+    if (!s || !s.words || !s.marks) return ws;
     for (var i = 0; i < s.words.length; i++) {
-      if (s.marks[i] === 'wrong' && wrong.indexOf(s.words[i]) < 0) wrong.push(s.words[i]);
+      if (s.marks[i] === 'wrong' && ws.indexOf(s.words[i]) < 0) ws.push(s.words[i]);
     }
-    if (!wrong.length) return;
-    startTest(wrong, wrong.length);
-    toast('틀린 단어 ' + wrong.length + '개로 다시 시작해요!');
+    return ws;
   }
-
+  function retestWrongSession(sid) {
+    var s = findSession(sid);
+    if (!s) return false;
+    var wrong = wrongWordsOfSession(s);
+    if (!wrong.length) return false;
+    var ok = startSheet(wrong, wrong.length);
+    if (ok) toast('틀린 단어 ' + wrong.length + '개로 다시 시작해요!');
+    return ok;
+  }
+  function retestWrongSaved() {
+    var t = state.test;
+    if (!t || !t.saved) return false;
+    return retestWrongSession(t.savedId);
+  }
+  function toggleSession(id) {
+    state.expandedSessionId = (state.expandedSessionId === id) ? null : id;
+    render();
+  }
   function deleteSession(id) {
     state.history = state.history.filter(function (s) { return s.id !== id; });
     saveHistory();
-    if (state.viewSessionId === id) state.viewSessionId = state.history.length ? state.history[0].id : null;
-    state.confirmDelSession = null;
+    if (state.expandedSessionId === id) state.expandedSessionId = null;
+    if (state.confirmDelSession === id) state.confirmDelSession = null;
+    if (state.test && state.test.savedId === id) { state.test.saved = false; state.test.savedId = null; }
     render();
     toast('기록을 지웠어요');
   }
@@ -1807,7 +1477,7 @@ button:active:not(:disabled) { transform: scale(.97); }
     if (!items.length) {
       var msg;
       if (String(state.wordQuery || '').trim()) msg = '찾는 단어가 없어요.';
-      else if (state.wordFilter === 'mastered') msg = '아직 3연속 통과한 단어가 없어요. 받아쓰기에서 3번 연속 ⭕를 받으면 여기로 와요!';
+      else if (state.wordFilter === 'mastered') msg = '아직 3연속 통과한 단어가 없어요. 시험에서 3번 연속 ⭕를 받으면 여기로 와요!';
       else msg = '출제 중인 단어가 없어요. 모든 단어가 3연속 통과로 제외됐어요!';
       return '<div class="empty-box"><p class="empty-title">' + esc(msg) + '</p></div>';
     }
@@ -1878,23 +1548,21 @@ button:active:not(:disabled) { transform: scale(.97); }
   }
 
   function buildSetupHTML() {
-    if (state.retestOnly && lastWrongWords().length === 0) state.retestOnly = false;
     var info = eligiblePool();
     var err = countError(info);
     var n = effectiveCount(info);
     var h = '<section class="screen" data-screen="setup">';
-    h += '<div class="screen-head"><div><h2 class="screen-title">받아쓰기</h2><p class="screen-sub">단어를 무작위로 5번씩 읽어 줘요</p></div></div>';
+    h += '<div class="screen-head"><div><h2 class="screen-title">시험 보기</h2><p class="screen-sub">아빠·엄마가 직접 읽어 주고, 한 화면에서 바로 채점해요!</p></div></div>';
     h += '<div class="pool-band">출제 가능 <b>' + info.eligibleCount + '개</b> · 👑 제외됨 <b>' + info.masteredCount + '개</b></div>';
 
     h += '<div class="card setup-card">';
-    h += '<label class="field-label" for="test-count">몇 개 불러줄까요?</label>';
+    h += '<label class="field-label" for="test-count">몇 개 뽑을까요?</label>';
     h += '<div class="count-row">';
     h += '<input id="test-count" class="count-input" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="' + Math.max(1, info.eligibleCount) + '" value="' + (n !== n ? '' : String(n)) + '" aria-label="시험 볼 단어 수">';
     h += '<span class="count-unit">개</span>';
     h += '<div class="quick-chips">';
-    var quick = [5, 10, 15];
-    for (var q = 0; q < quick.length; q++) {
-      h += '<button type="button" class="chip' + (state.setupCount === quick[q] ? ' active' : '') + '" data-quick-count="' + quick[q] + '">' + quick[q] + '</button>';
+    for (var q = 0; q < QUICK_COUNTS.length; q++) {
+      h += '<button type="button" class="chip' + (state.setupCount === QUICK_COUNTS[q] ? ' active' : '') + '" data-quick-count="' + QUICK_COUNTS[q] + '">' + QUICK_COUNTS[q] + '</button>';
     }
     h += '<button type="button" class="chip' + (state.setupCount === null ? ' active' : '') + '" data-quick-count="all">전체</button>';
     h += '</div></div>';
@@ -1902,33 +1570,12 @@ button:active:not(:disabled) { transform: scale(.97); }
     h += '</div>';
 
     h += '<div class="card review-card">';
-    if (info.wrongWords.length) {
-      h += toggleRow('retest', state.retestOnly, '틀린 단어만 출제', '최근 시험에서 틀린 단어 ' + info.wrongWords.length + '개로 연습해요');
-    }
     h += toggleRow('include', state.includeMastered, '제외된 단어도 포함해서 복습하기',
       info.masteredCount ? '3연속 통과로 제외된 단어 ' + info.masteredCount + '개도 다시 출제해요' : '지금은 제외된 단어가 없어요');
     h += '</div>';
 
-    h += '<div class="card settings-card">';
-    h += '<div class="set-block"><span class="set-label">읽는 속도</span><div class="seg">';
-    for (var s = 0; s < SPEEDS.length; s++) {
-      h += '<button type="button" class="seg-btn' + (state.settings.speed === SPEEDS[s].v ? ' active' : '') + '" data-speed="' + SPEEDS[s].v + '">' + SPEEDS[s].label + '<small>' + SPEEDS[s].sub + '</small></button>';
-    }
-    h += '</div></div>';
-    h += '<div class="set-block"><span class="set-label">다시 읽기까지 간격</span><div class="seg">';
-    for (var g = 0; g < GAPS.length; g++) {
-      h += '<button type="button" class="seg-btn' + (state.settings.gap === GAPS[g] ? ' active' : '') + '" data-gap="' + GAPS[g] + '">' + GAPS[g] + '초</button>';
-    }
-    h += '</div></div>';
-    h += '<div class="set-block"><span class="set-label">5번 다 읽고 나면</span><div class="seg col">';
-    h += '<button type="button" class="seg-btn' + (state.settings.advance === 'manual' ? ' active' : '') + '" data-advance="manual"><span>직접 ‘다음’ 누르기</span><small>아이가 다 쓸 때까지 기다려요</small></button>';
-    h += '<button type="button" class="seg-btn' + (state.settings.advance === 'auto' ? ' active' : '') + '" data-advance="auto"><span>5번 읽으면 자동 다음</span><small>다 쓰면 저절로 넘어가요</small></button>';
-    h += '</div></div>';
-
-    h += '<div class="tts-row"><button type="button" id="voice-test" class="btn soft tts-btn">🔊 소리 테스트</button>' + ttsNoteHTML() + '</div>';
-    h += '</div>';
-
-    h += '<button type="button" id="start-test" class="btn primary start-btn"' + (err ? ' disabled' : '') + '>🎤 받아쓰기 시작</button>';
+    h += '<button type="button" id="start-test" class="btn primary start-btn"' + (err ? ' disabled' : '') + '>📝 시험 단어 뽑기</button>';
+    h += '<p class="howto-note">뽑은 단어는 한 화면에 번호와 함께 큼직하게 나와요. 부모님이 하나씩 읽어 주고, 아이가 쓴 답을 보며 ⭕ · ❌를 누르면 돼요.</p>';
     h += '</section>';
     return h;
   }
@@ -1955,133 +1602,45 @@ button:active:not(:disabled) { transform: scale(.97); }
 
   function toggleSetting(which) {
     if (which === 'include') state.includeMastered = !state.includeMastered;
-    else if (which === 'retest') state.retestOnly = !state.retestOnly;
     render();
   }
 
-  function setSpeed(v) {
-    for (var i = 0; i < SPEEDS.length; i++) {
-      if (SPEEDS[i].v === v) { state.settings.speed = v; saveSettings(); render(); return; }
-    }
-  }
-  function setGap(v) {
-    if (GAPS.indexOf(v) >= 0) { state.settings.gap = v; saveSettings(); render(); }
-  }
-  function setAdvance(v) {
-    if (v === 'auto' || v === 'manual') { state.settings.advance = v; saveSettings(); render(); }
-  }
-  function startFromSetup() {
-    var info = eligiblePool();
-    var err = countError(info);
-    if (err) { toast(err); return; }
-    var n = effectiveCount(info);
-    saveSettings();
-    startTest(info.pool, n);
-  }
-
-  // ---------- HTML builders : active test ----------
-  function buildTestActiveHTML() {
+  // ---------- HTML builders : active sheet (one page: read aloud + grade) ----------
+  function buildSheetHTML() {
     var t = state.test;
     var total = t.words.length;
-    var idx = t.index;
-    var last = idx === total - 1;
-    var pct = Math.round((idx + 1) / total * 100);
-    var rv = readingView(t);
-    var h = '<section class="screen" data-screen="active">';
-    h += '<div class="test-top"><div class="q-counter"><b>' + (idx + 1) + '</b> / ' + total + '번 문제</div>';
-    h += '<button type="button" id="finish-early" class="btn ghost tiny">지금까지 채점하기</button></div>';
-    h += '<div class="progress" aria-hidden="true"><span style="width:' + pct + '%"></span></div>';
-
-    h += '<div class="blind-card">';
-    h += '<div class="blind-dots" aria-label="가려진 단어"><span>●</span><span>●</span><span>●</span></div>';
-    h += '</div>';
-
-    h += '<div class="repeat-panel">';
-    h += '<div class="repeat-dots" aria-label="5번 중 ' + t.readings + '번 읽음">';
-    for (var k = 1; k <= READS_PER_WORD; k++) {
-      var cls = (k <= t.readings) ? 'on' : (k === rv.cur ? 'cur' : '');
-      h += '<i class="' + cls + '"></i>';
-    }
-    h += '</div>';
-    h += '<div class="repeat-label">' + rv.shown + ' / ' + READS_PER_WORD + '</div>';
-    h += '<div class="repeat-status" id="repeat-status">' + esc(statusText(t)) + '</div>';
-    h += '</div>';
-
-    h += '<div class="test-controls">';
-    h += '<div class="ctl-row">';
-    h += '<button type="button" id="replay-all" class="btn soft">🔁 5번 다시 듣기</button>';
-    h += '<button type="button" id="pause-btn" class="btn soft"' + (t.phase === 'done' || t.phase === 'idle' ? ' disabled' : '') + '>' + (t.phase === 'paused' ? '▶ 계속' : '⏸ 일시정지') + '</button>';
-    h += '</div>';
-    h += '<div class="ctl-row">';
-    h += '<button type="button" id="prev-btn" class="btn soft"' + (idx === 0 ? ' disabled' : '') + '>⬅ 이전</button>';
-    h += '<button type="button" id="next-btn" class="btn primary' + (t.phase === 'done' ? ' pulse-cta' : '') + '">' + (last ? '✅ 채점하러 가기' : '다음 단어 ➡') + '</button>';
-    h += '</div></div></section>';
-    return h;
-  }
-
-  // ---------- HTML builders : grading ----------
-  function sessionPillsHTML(view) {
-    var today = todayStr();
-    var todays = state.history.filter(function (s) { return s.date === today; }).slice().reverse();
-    var h = '';
-    for (var i = 0; i < todays.length; i++) {
-      h += '<button type="button" class="sess-pill' + (todays[i].id === view.id ? ' active' : '') + '" data-view-session="' + esc(todays[i].id) + '">오늘 ' + (i + 1) + '회차</button>';
-    }
-    if (view.date !== today) {
-      var sli = sessionLabelInfo(view);
-      h += '<button type="button" class="sess-pill active" data-view-session="' + esc(view.id) + '">' + esc(sli.label) + '</button>';
-    }
-    return h;
-  }
-
-  function buildGradeHTML() {
-    if (!state.history.length) {
-      return '<section class="screen" data-screen="grade">' +
-        '<div class="screen-head"><div><h2 class="screen-title">채점·기록</h2><p class="screen-sub">시험 본 단어를 한 장에서 채점해요</p></div></div>' +
-        '<div class="empty-box"><div class="empty-emoji">✏️</div><p class="empty-title">아직 시험 기록이 없어요</p><p class="empty-text">받아쓰기를 보고 나면 여기에서 한 장에 모아 채점하고 점수를 확인할 수 있어요.</p>' +
-        '<button type="button" class="btn primary" data-goto="test">🎤 받아쓰기 보러 가기</button></div></section>';
-    }
-    var view = viewingSession();
-    if (state.viewSessionId !== view.id) state.viewSessionId = view.id;
-    var li = sessionLabelInfo(view);
-    var stats = sessionStats(view);
+    var stats = sheetStats(t);
     var streaks = computeStreaks();
-    var scoreTxt = stats.score === null ? 0 : stats.score;
-    var h = '<section class="screen" data-screen="grade">';
-    h += '<div class="screen-head"><div><h2 class="screen-title">채점·기록</h2><p class="screen-sub">' + esc(dateFull(view.date)) + ' · ' + esc(li.label) + '</p></div>';
-    h += '<span class="count-badge">총 ' + stats.total + '개</span></div>';
-    h += '<div class="sess-pills" role="tablist" aria-label="시험 회차">' + sessionPillsHTML(view) + '</div>';
-
-    h += '<div class="card summary-card">';
-    h += '<div class="summary-top">';
-    if (stats.graded === 0) h += '<div class="score-big">채점 전</div>';
-    else h += '<div class="score-big' + (scoreTxt === 100 ? ' perfect' : '') + '">' + scoreTxt + '점!</div>';
-    if (stats.graded > 0 && stats.ungraded === 0 && scoreTxt === 100) {
-      h += '<span class="cheer">🎉 100점! 완벽해요!</span>';
-    } else if (stats.ungraded > 0) {
-      h += '<span class="summary-sub">아직 ' + stats.ungraded + '개 남았어요</span>';
-    }
-    h += '</div>';
-    h += '<div class="summary-line" id="summary-line">총 ' + stats.total + '개 · <span class="ok">⭕ 맞음 ' + stats.ok + '개</span> · <span class="bad">❌ 틀림 ' + stats.wrong + '개</span> · 점수 ' + scoreTxt + '점</div>';
-    h += '<div class="summary-sub">' + (stats.graded ? ('채점한 ' + stats.graded + '개 중 ' + stats.ok + '개 맞음') : '단어 옆 ⭕ · ❌를 눌러 채점해 주세요') + '</div>';
-    if (stats.wrong >= 1) h += '<button type="button" id="retest-wrong" class="btn coral retest-btn">🔁 틀린 단어만 다시 시험 보기</button>';
+    var h = '<section class="screen" data-screen="sheet">';
+    h += '<div class="sheet-top"><div class="q-counter">시험 단어 <b>' + total + '</b>개</div>';
+    h += '<button type="button" id="exit-test" class="btn ghost tiny">↩ 준비 화면</button></div>';
+    h += '<p class="parent-badge">아이에게 화면을 보여 주지 말고, 부모님이 보고 읽어 주세요!</p>';
+    h += '<div class="sheet-summary" id="sheet-summary" role="status" aria-live="polite">';
+    h += '<span class="ss-main">채점 <b>' + stats.graded + '</b> / ' + total + '</span><span class="ss-dot">·</span>';
+    h += '<span class="ss-ok">맞음 <b>' + stats.ok + '</b></span><span class="ss-dot">·</span>';
+    h += '<span class="ss-bad">틀림 <b>' + stats.wrong + '</b></span>';
+    if (t.saved) h += '<span class="saved-chip">✅ 저장 완료</span>';
     h += '</div>';
 
-    h += '<ol class="grade-list">';
-    for (var i = 0; i < view.words.length; i++) {
-      var w = view.words[i];
-      var m = view.marks[i];
+    h += '<ol class="grade-list sheet-list">';
+    for (var i = 0; i < total; i++) {
+      var w = t.words[i];
+      var m = t.marks[i];
       var cls = m === 'ok' ? ' is-ok' : (m === 'wrong' ? ' is-wrong' : '');
       var streak = streaks[w] || 0;
       h += '<li class="grade-row' + cls + '" data-grade-row="' + i + '">';
-      h += '<span class="grade-num">' + (i + 1) + '</span>';
-      h += '<div class="grade-word-wrap"><span class="grade-word">' + esc(w) + '</span>';
-      if (streak >= MASTER_STREAK) {
-        var just = (m === 'ok' && streak === MASTER_STREAK);
-        h += '<span class="master-pill' + (just ? ' pop' : '') + '">👑 마스터' + (just ? '!' : '') + '</span>';
+      h += '<div class="grade-word-wrap"><span class="grade-word"><span class="sheet-no">' + (i + 1) + '.</span> ' + esc(w) + '</span>';
+      if (t.saved) {
+        if (streak >= MASTER_STREAK) {
+          var just = (m === 'ok' && streak === MASTER_STREAK);
+          h += '<span class="master-pill' + (just ? ' pop' : '') + '">👑 마스터' + (just ? '!' : '') + '</span>';
+        } else {
+          var s3 = Math.min(MASTER_STREAK, streak);
+          h += '<span class="streak-mini" data-streak="' + s3 + '">' + dotsHTML(s3) + ' (' + s3 + '/3)</span>';
+        }
       } else {
-        var s3 = Math.min(MASTER_STREAK, streak);
-        h += '<span class="streak-mini" data-streak="' + s3 + '">' + dotsHTML(s3) + ' (' + s3 + '/3)</span>';
+        if (streak >= MASTER_STREAK) h += '<span class="master-pill">👑 마스터</span>';
+        else if (streak > 0) h += '<span class="streak-mini" data-streak="' + Math.min(MASTER_STREAK, streak) + '">' + dotsHTML(Math.min(MASTER_STREAK, streak)) + ' (' + streak + '/3)</span>';
       }
       h += '</div>';
       h += '<div class="grade-btns">';
@@ -2091,32 +1650,90 @@ button:active:not(:disabled) { transform: scale(.97); }
     }
     h += '</ol>';
 
-    h += '<div class="history-wrap"><div class="history-head"><span>🗂️ 지난 시험 기록</span><span>최근 ' + state.history.length + '개</span></div><ul class="hist-list">';
+    h += '<div id="sheet-warn" class="inline-note warn sheet-warn' + (t.warn ? '' : ' hide') + '">' + esc(t.warn || '') + '</div>';
+
+    if (!t.saved) {
+      h += '<div class="sheet-actions">';
+      h += '<button type="button" id="reroll-btn" class="btn soft">🔁 새로 뽑기</button>';
+      h += '<button type="button" id="save-btn" class="btn primary">✅ 채점 완료 · 저장</button>';
+      h += '</div>';
+    } else {
+      var scoreTxt = stats.score === null ? 0 : stats.score;
+      h += '<div class="card summary-card saved-card" id="saved-card">';
+      h += '<div class="summary-top">';
+      h += '<div class="score-big' + (scoreTxt === 100 ? ' perfect' : '') + '">' + scoreTxt + '점!</div>';
+      if (stats.ungraded === 0 && scoreTxt === 100) h += '<span class="cheer">🎉 100점! 완벽해요!</span>';
+      else h += '<span class="saved-chip">✅ 저장했어요</span>';
+      h += '</div>';
+      h += '<div class="summary-line">총 ' + stats.total + '개 · <span class="ok">⭕ 맞음 ' + stats.ok + '개</span> · <span class="bad">❌ 틀림 ' + stats.wrong + '개</span> · 점수 ' + scoreTxt + '점</div>';
+      if (stats.wrong >= 1) h += '<button type="button" id="retest-wrong" class="btn coral retest-btn">🔁 틀린 단어만 다시 시험 보기</button>';
+      h += '<div class="saved-actions">';
+      h += '<button type="button" id="new-sheet-btn" class="btn soft">↩ 새 시험 보기</button>';
+      h += '<button type="button" class="btn soft" data-goto="grade">🗂️ 기록 보기</button>';
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</section>';
+    return h;
+  }
+
+  // ---------- HTML builders : history (기록) ----------
+  function buildHistoryHTML() {
+    var h = '<section class="screen" data-screen="grade">';
+    h += '<div class="screen-head"><div><h2 class="screen-title">기록</h2><p class="screen-sub">최근 시험 기록을 눌러 단어별 채점을 펼쳐 봐요</p></div>';
+    h += '<span class="count-badge">총 ' + state.history.length + '회</span></div>';
+    if (!state.history.length) {
+      h += '<div class="empty-box"><div class="empty-emoji">🗂️</div><p class="empty-title">아직 시험 기록이 없어요</p><p class="empty-text">‘시험 보기’에서 단어를 뽑아 채점하고 저장하면 여기에 기록이 쌓여요.</p>';
+      h += '<button type="button" class="btn primary" data-goto="test">📝 시험 보러 가기</button></div></section>';
+      return h;
+    }
+    h += '<ul class="hist-list">';
     for (var j = 0; j < state.history.length; j++) {
       var s = state.history[j];
       var sli = sessionLabelInfo(s);
       var st = sessionStats(s);
+      var open = state.expandedSessionId === s.id;
       var meta = st.total + '개 · ' + (st.graded === 0 ? '아직 채점 전' : (st.ok + '⭕ ' + st.wrong + '❌ · ' + st.score + '점'));
-      h += '<li class="hist-row' + (s.id === view.id ? ' selected' : '') + '">';
+      h += '<li class="hist-row hist-card' + (open ? ' open' : '') + '" data-session-row="' + esc(s.id) + '">';
       if (state.confirmDelSession === s.id) {
         h += '<div class="hist-confirm"><span>이 기록을 지울까요?</span><div class="confirm-row">';
         h += '<button type="button" class="btn coral tiny" data-confirm-del="' + esc(s.id) + '">지우기</button>';
         h += '<button type="button" class="btn ghost tiny" data-cancel-del="' + esc(s.id) + '">취소</button></div></div>';
       } else {
-        h += '<button type="button" class="hist-main" data-open-session="' + esc(s.id) + '"><span class="hist-date">' + esc(sli.label) + ' · ' + esc(timeOf(s.createdAt)) + '</span><span class="hist-meta">' + esc(meta) + '</span></button>';
+        h += '<div class="hist-head">';
+        h += '<button type="button" class="hist-main" data-toggle-session="' + esc(s.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">';
+        h += '<span class="hist-title"><span class="hist-date">' + esc(sli.label) + ' · ' + esc(timeOf(s.createdAt)) + '</span><span class="hist-meta">' + esc(meta) + '</span></span>';
+        h += '<span class="hist-chev" aria-hidden="true">' + (open ? '▲' : '▼') + '</span>';
+        h += '</button>';
         h += '<button type="button" class="hist-del" data-del-session="' + esc(s.id) + '" aria-label="기록 지우기">🗑</button>';
+        h += '</div>';
+        if (open) {
+          h += '<div class="hist-detail">';
+          h += '<ol class="hist-words">';
+          for (var i = 0; i < s.words.length; i++) {
+            var mm = s.marks[i];
+            var mcls = mm === 'ok' ? ' ok' : (mm === 'wrong' ? ' wrong' : ' none');
+            var msym = mm === 'ok' ? '⭕' : (mm === 'wrong' ? '❌' : '·');
+            h += '<li class="hist-word-row"><span class="hist-word-no">' + (i + 1) + '.</span><span class="hist-word">' + esc(s.words[i]) + '</span><span class="hist-mark' + mcls + '">' + msym + '</span></li>';
+          }
+          h += '</ol>';
+          if (wrongWordsOfSession(s).length) {
+            h += '<button type="button" class="btn coral retest-btn" data-retest-session="' + esc(s.id) + '">🔁 틀린 단어만 다시 시험 보기</button>';
+          }
+          h += '</div>';
+        }
       }
       h += '</li>';
     }
-    h += '</ul></div></section>';
+    h += '</ul></section>';
     return h;
   }
 
   // ---------- render & bind ----------
   function buildHTML() {
     if (state.activeTab === 'words') return buildWordsHTML();
-    if (state.activeTab === 'test') return state.test ? buildTestActiveHTML() : buildSetupHTML();
-    return buildGradeHTML();
+    if (state.activeTab === 'test') return state.test ? buildSheetHTML() : buildSetupHTML();
+    return buildHistoryHTML();
   }
 
   function syncTabs() {
@@ -2166,53 +1783,36 @@ button:active:not(:disabled) { transform: scale(.97); }
     // --- test setup ---
     bindEach('[data-quick-count]', function (el) { setQuickCount(el.getAttribute('data-quick-count')); });
     bindEach('[data-toggle]', function (el) { toggleSetting(el.getAttribute('data-toggle')); });
-    bindEach('[data-speed]', function (el) { setSpeed(Number(el.getAttribute('data-speed'))); });
-    bindEach('[data-gap]', function (el) { setGap(Number(el.getAttribute('data-gap'))); });
-    bindEach('[data-advance]', function (el) { setAdvance(el.getAttribute('data-advance')); });
     var tc = byId('test-count');
     if (tc) tc.oninput = function () {
       var v = tc.value;
       state.setupCount = (v === '' ? '' : String(v).replace(/[^0-9]/g, ''));
       updateSetupUI();
     };
-    var vt = byId('voice-test');
-    if (vt) vt.onclick = voiceTest;
     var stBtn = byId('start-test');
     if (stBtn) stBtn.onclick = startFromSetup;
 
-    // --- active test ---
-    var ra = byId('replay-all');
-    if (ra) ra.onclick = replayWord;
-    var pb = byId('pause-btn');
-    if (pb) pb.onclick = togglePause;
-    var pv = byId('prev-btn');
-    if (pv) pv.onclick = goPrev;
-    var nx = byId('next-btn');
-    if (nx) nx.onclick = goNext;
-    var fe = byId('finish-early');
-    if (fe) fe.onclick = finishTest;
-
-    // --- grade tab ---
-    bindEach('[data-view-session]', function (el) { state.viewSessionId = el.getAttribute('data-view-session'); render(); });
+    // --- sheet view ---
     bindEach('[data-mark]', function (el) {
-      var v = viewingSession();
-      if (v) onMark(v.id, Number(el.getAttribute('data-gi')), el.getAttribute('data-mark'));
+      onMark(Number(el.getAttribute('data-gi')), el.getAttribute('data-mark'));
     });
-    bindEach('[data-open-session]', function (el) {
-      state.viewSessionId = el.getAttribute('data-open-session');
-      render();
-      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
-        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { /* ignore */ }
-      }
-    });
+    var rr = byId('reroll-btn');
+    if (rr) rr.onclick = rerollSheet;
+    var sv = byId('save-btn');
+    if (sv) sv.onclick = saveSheet;
+    var ex = byId('exit-test');
+    if (ex) ex.onclick = exitSheet;
+    var nsb = byId('new-sheet-btn');
+    if (nsb) nsb.onclick = exitSheet;
+    var rw = byId('retest-wrong');
+    if (rw) rw.onclick = retestWrongSaved;
+
+    // --- history tab ---
+    bindEach('[data-toggle-session]', function (el) { toggleSession(el.getAttribute('data-toggle-session')); });
     bindEach('[data-del-session]', function (el) { state.confirmDelSession = el.getAttribute('data-del-session'); render(); });
     bindEach('[data-confirm-del]', function (el) { deleteSession(el.getAttribute('data-confirm-del')); });
     bindEach('[data-cancel-del]', function (el) { state.confirmDelSession = null; render(); });
-    var rw = byId('retest-wrong');
-    if (rw) rw.onclick = function () {
-      var v = viewingSession();
-      if (v) retestWrong(v.id);
-    };
+    bindEach('[data-retest-session]', function (el) { retestWrongSession(el.getAttribute('data-retest-session')); });
   }
 
   function render() {
@@ -2223,20 +1823,9 @@ button:active:not(:disabled) { transform: scale(.97); }
     syncTabs();
   }
 
-  function renderWordRows() {
-    var zone = byId('wordlist-zone');
-    if (!zone) return;
-    zone.innerHTML = buildWordRowsHTML();
-    bindWordRows();
-  }
-
   function switchTab(tab) {
     if (tab !== 'words' && tab !== 'test' && tab !== 'grade') return;
     if (tab === state.activeTab) return;
-    if (state.activeTab === 'test' && state.test) {
-      var ph = state.test.phase;
-      if (ph === 'speaking' || ph === 'gap' || ph === 'auto') pauseTest();
-    }
     state.activeTab = tab;
     rememberTab();
     render();
@@ -2259,7 +1848,6 @@ button:active:not(:disabled) { transform: scale(.97); }
     for (var i = 0; i < tabs.length; i++) {
       (function (el) { el.onclick = function () { switchTab(el.getAttribute('data-tab')); }; })(tabs[i]);
     }
-    initTTS();
     syncWide();
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('resize', syncWide);
@@ -2272,34 +1860,36 @@ button:active:not(:disabled) { transform: scale(.97); }
     version: VERSION,
     KEYS: KEYS,
     DEFAULT_WORDS: DEFAULT_WORDS,
-    READS: READS_PER_WORD,
     MASTER: MASTER_STREAK,
     MAX_HISTORY: MAX_HISTORY,
+    QUICK_COUNTS: QUICK_COUNTS,
     state: state,
     parseWords: parseWords,
     computeStreaks: computeStreaks,
     eligiblePool: eligiblePool,
-    lastWrongWords: lastWrongWords,
+    wrongWordsOfSession: wrongWordsOfSession,
     sessionStats: sessionStats,
+    sheetStats: sheetStats,
     shuffle: shuffle,
+    makeSheet: makeSheet,
     render: render,
     switchTab: switchTab,
     addWordsFromInput: addWordsFromInput,
     deleteWord: deleteWord,
     restoreWord: restoreWord,
-    startTest: startTest,
-    finishTest: finishTest,
-    goNext: goNext,
-    goPrev: goPrev,
-    togglePause: togglePause,
-    replayWord: replayWord,
+    startFromSetup: startFromSetup,
+    startSheet: startSheet,
+    rerollSheet: rerollSheet,
+    exitSheet: exitSheet,
+    saveSheet: saveSheet,
     onMark: onMark,
-    retestWrong: retestWrong,
+    retestWrongSession: retestWrongSession,
+    retestWrongSaved: retestWrongSaved,
+    toggleSession: toggleSession,
     deleteSession: deleteSession,
     setQuickCount: setQuickCount,
     toggleSetting: toggleSetting,
-    voiceTest: voiceTest,
-    ttsState: ttsState
+    deleteWord: deleteWord
   };
 
   init();

@@ -2,7 +2,7 @@
  * 온라인일 때는 항상 최신 파일을 받아오고(업데이트 즉시 반영),
  * 오프라인일 때만 이 서비스 워커가 받아 둔 사본을 보여 줍니다.
  * 캐시는 dictation-play-* 만 읽고 지워서, 같은 사이트의 한글 놀이 캐시(hangul-play-*)와 섞이지 않습니다. */
-var CACHE_NAME = "dictation-play-v1";
+var CACHE_NAME = "dictation-play-v2";
 var PRECACHE = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {
