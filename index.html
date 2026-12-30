@@ -53,6 +53,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  /* v8: 글자 크기 기본값 — 폰은 18.5px(기존 16px보다 약 +16%), 태블릿은 아래 미디어 쿼리에서 22px */
+  font-size: 18.5px;
+}
 html, body {
   margin: 0;
   padding: 0;
@@ -60,11 +64,11 @@ html, body {
   background-attachment: fixed;
   color: var(--ink);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  font-size: 16px;
   line-height: 1.45;
   min-height: 100dvh;
   overflow-x: hidden;
 }
+body { font-size: 1rem; }
 
 button {
   font-family: inherit;
@@ -1580,6 +1584,190 @@ button.bubble-wish { cursor: pointer; }
   0%, 100% { transform: translateY(0.15%); }
   50% { transform: translateY(0.45%); }
 }
+
+/* ===== v8: 하루 두 번 공부 — ☀️ 아침 / 🌙 저녁 고르는 큰 약 ===== */
+.session-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.session-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 68px;
+  padding: 8px 6px;
+  border-radius: 20px;
+  border: 3px solid #EAD9C8;
+  background: #FFFFFF;
+  font-family: 'Jua', sans-serif;
+  color: var(--ink);
+  box-shadow: 0 3px 0 #EAD9C8;
+  transition: transform 0.08s, box-shadow 0.08s;
+  word-break: keep-all;
+}
+.session-pill .sp-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; }
+.session-pill .sp-title { font-size: 1.06rem; line-height: 1.15; }
+.session-pill .sp-now {
+  font-size: 0.66rem; padding: 1px 6px; border-radius: 999px;
+  background: #FFE9F2; color: var(--pink-deep); border: 1.5px solid #FFB8D6;
+}
+.session-pill .sp-sub { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.2; }
+.session-pill .sp-badge {
+  font-size: 0.72rem; line-height: 1.2; padding: 1px 8px; border-radius: 999px;
+  background: #F4EEE8; color: #7A6355;
+}
+.session-pill .sp-badge.part { background: #FFF3D6; color: var(--gold-deep); }
+.session-pill .sp-badge.done { background: #E2FAEC; color: var(--mint-deep); }
+.session-pill.am:not(.active) { border-color: #F5D9A6; box-shadow: 0 3px 0 #F5D9A6; background: #FFFCF3; }
+.session-pill.pm:not(.active) { border-color: #D3C7FA; box-shadow: 0 3px 0 #D3C7FA; background: #FAF8FF; }
+.session-pill.am.active { border-color: #F0A63A; background: linear-gradient(180deg, #FFF6DC, #FFE9B0); color: #6B3E00; box-shadow: 0 4px 0 #E59B2B; }
+.session-pill.pm.active { border-color: #8E75E8; background: linear-gradient(180deg, #F3EDFF, #DDD2FF); color: #3C278C; box-shadow: 0 4px 0 #7B63D9; }
+.session-pill.am.active .sp-sub, .session-pill.pm.active .sp-sub { color: inherit; opacity: 0.86; }
+.session-pill.active .sp-badge { background: rgba(255, 255, 255, 0.78); }
+.session-pill:active { transform: translateY(1px); }
+.earn-chip.part { background: #FFF7DE; border-color: #F5CE7A; color: var(--gold-deep); }
+
+/* v8: 글자를 키우면서 생긴 폰 화면의 좁은 자리 보정 */
+.room-title { font-size: 1.3rem; }
+.round-btn { font-size: 0.86rem; padding: 6px 10px; }
+.cat-pills { grid-template-columns: 2fr 2fr 2fr 3fr; }
+.bank-act-row { grid-template-columns: 58px repeat(3, minmax(0, 1fr)); }
+.bank-btn { font-size: 0.9rem; }
+
+/* ===== v8: 태블릿(600px 이상)·큰 화면 — 글자가 훨씬 크고 여유 있게 ===== */
+@media (min-width: 600px) {
+  html { font-size: 22px; }
+  .app { padding: 12px 20px calc(124px + env(safe-area-inset-bottom)); }
+  .brand-title { font-size: 1.26rem; }
+  .wallet-chip { font-size: 1.08rem; padding: 5px 16px 5px 9px; }
+  .wallet-chip .coin { width: 28px; height: 28px; }
+  .card { padding: 18px; border-radius: 28px; }
+  .tabbar-inner { padding: 6px 16px; gap: 8px; }
+  .tab-btn { min-height: 68px; font-size: 0.72rem; }
+  .tab-btn svg { width: 30px; height: 30px; }
+  .toast { font-size: 1.0rem; }
+
+  /* 내 방 */
+  .room-title { font-size: 1.28rem; }
+  .round-btn { font-size: 0.9rem; padding: 6px 14px; }
+  .cat-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .room-scene { max-width: 520px; }
+  .speech-bubble { font-size: 1.06rem; padding: 10px 18px; }
+  .bubble-wish { font-size: 1.06rem; }
+  .gift-banner .gb-bubble { font-size: 1.04rem; }
+  .move-hint { font-size: 0.86rem; }
+  .wish-hint { font-size: 0.82rem; }
+  .group-title { font-size: 1.08rem; }
+  .group-tier-note { font-size: 0.8rem; }
+  .tier-badge { font-size: 0.78rem; }
+  .room-sec h3 { font-size: 1.04rem; }
+  .pick-title { font-size: 1.28rem; }
+  .pick-name { font-size: 1.22rem; }
+  .pick-desc { font-size: 0.84rem; }
+
+  /* 오늘 공부 */
+  .sec-title { font-size: 1.14rem; }
+  .badge { font-size: 0.92rem; padding: 6px 14px; }
+  .session-pill { min-height: 88px; padding: 10px 8px; border-radius: 24px; }
+  .session-pill .sp-title { font-size: 1.18rem; }
+  .session-pill .sp-sub { font-size: 0.82rem; }
+  .session-pill .sp-badge { font-size: 0.82rem; padding: 2px 12px; }
+  .session-pill .sp-now { font-size: 0.72rem; }
+  .st-earn .label, .st-wallet .label { font-size: 0.9rem; }
+  .st-earn b { font-size: 1.34rem; }
+  .earn-chip { font-size: 0.86rem; padding: 5px 12px; }
+  .sub-tab-btn { min-height: 74px; font-size: 1.06rem; }
+  .sub-tab-btn small { font-size: 0.86rem; }
+  .char-chip { min-width: 54px; min-height: 54px; font-size: 1.3rem; border-radius: 16px; }
+  .side-btn { min-height: 56px; }
+  .trace-board { width: min(430px, 100%); border-radius: 28px; }
+  .stroke-status { font-size: 1.08rem; }
+  .write-tip { font-size: 0.86rem; }
+  .trace-actions .sub-btn { min-height: 54px; font-size: 1.0rem; }
+  .next-btn { min-height: 62px; font-size: 1.14rem; }
+
+  /* 문제 */
+  .mascot-msg { font-size: 1.06rem; }
+  .q-type-chip { font-size: 0.86rem; }
+  .qdot { min-height: 52px; font-size: 1.04rem; }
+  .qdots-label { font-size: 0.86rem; }
+  .challenge-banner .cb-title { font-size: 1.02rem; }
+  .challenge-banner .cb-count { font-size: 1.06rem; }
+  .challenge-banner .cb-count b { font-size: 1.36rem; }
+  .challenge-banner .cb-sub { font-size: 0.86rem; }
+  .wrong-chip { font-size: 0.94rem; }
+  .wb-warn { font-size: 0.94rem; }
+  .clue-text { font-size: 1.08rem; }
+  .picture-box .big-pic { font-size: 5rem; }
+  .picture-box .cat-chip { font-size: 0.86rem; }
+  .speak-btn { font-size: 1.0rem; min-height: 52px; }
+  .cards-toggle { font-size: 1.0rem; min-height: 52px; }
+  .v-card { flex: 0 0 116px; padding: 8px 6px; }
+  .v-card .v-svg { width: 54px; height: 54px; }
+  .v-char { font-size: 1.24rem; }
+  .v-how { font-size: 0.82rem; }
+  .v-desc { font-size: 0.76rem; }
+  .letter-slot { width: 68px; height: 76px; font-size: 2.1rem; }
+  .hint-box .hint-title { font-size: 1.0rem; }
+  .hint-box .hint-line { font-size: 0.98rem; }
+  .hint-box .hint-line.small { font-size: 0.86rem; }
+  .shape-svg, .shape-svg .v-svg { width: 68px; height: 68px; }
+  .options-grid { gap: 10px; }
+  .opt-btn { min-height: 70px; font-size: 1.1rem; }
+  .options-grid.cols-3 .opt-btn { font-size: 1.12rem; }
+  .options-grid.word-opts .opt-btn { font-size: 1.04rem; }
+  .confirm-btn { min-height: 66px; font-size: 1.1rem; }
+  .confirm-note { font-size: 0.86rem; }
+  .answer-feedback { font-size: 1.06rem; }
+  .answer-feedback .fb-title { font-size: 1.24rem; }
+  .answer-feedback .fb-sub { font-size: 0.86rem; }
+  .wrong-banner .wb-answer { font-size: 1.08rem; }
+  .wrong-banner .wb-why { font-size: 0.94rem; }
+  .wrong-banner .wb-why.small { font-size: 0.86rem; }
+  .wrong-banner .added-note { font-size: 0.96rem; }
+  .done-panel .dp-title { font-size: 1.26rem; }
+  .done-panel .dp-sub { font-size: 0.94rem; }
+  .done-panel .dp-stat { font-size: 0.9rem; }
+  .coin-burst { font-size: 1.2rem; }
+
+  /* 상점 */
+  .shop-wallet { font-size: 1.18rem; }
+  .shop-wallet b { font-size: 1.44rem; }
+  .cat-pill { min-height: 60px; font-size: 0.84rem; }
+  .cat-pill[data-cat="toy"] { font-size: 0.78rem; }
+  .cat-pill .emoji { font-size: 1.2rem; }
+  .item-pic { height: 160px; }
+  .item-pic .item-char { height: 150px; }
+  .item-pic .item-cloth-img { height: 150px; }
+  .item-pic .item-icon { height: 150px; }
+  .item-name { font-size: 1.02rem; }
+  .item-price { font-size: 1.0rem; }
+  .item-state { font-size: 0.82rem; }
+  .buy-btn { min-height: 54px; font-size: 1.0rem; }
+  .short-note { font-size: 0.84rem; }
+  .gift-banner .gb-text { font-size: 1.04rem; }
+  .storage-item .si-name small { font-size: 0.86rem; }
+
+  /* 은행 */
+  .bank-top h2 { font-size: 1.3rem; }
+  .bn-box span { font-size: 0.88rem; }
+  .bn-box b { font-size: 1.64rem; }
+  .bank-next { font-size: 1.02rem; }
+  .bank-next.idle { font-size: 0.96rem; }
+  .bank-explain { font-size: 0.92rem; }
+  .bank-act-row { grid-template-columns: 78px repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .bank-act-row .act-label { font-size: 0.9rem; }
+  .bank-btn { min-height: 54px; font-size: 0.9rem; }
+  .bank-log-card h3 { font-size: 1.08rem; }
+  .log-row { grid-template-columns: 68px 76px 1fr auto; font-size: 0.94rem; }
+  .log-date { font-size: 0.86rem; }
+  .log-type { font-size: 0.82rem; }
+  .log-amt { font-size: 1.02rem; }
+  .log-bal { font-size: 0.84rem; }
+}
 </style>
 </head>
 <body>
@@ -1745,6 +1933,23 @@ button.bubble-wish { cursor: pointer; }
   // ===== 획 순서 데이터 (25자: 기본 자음 14 + 기본 모음 10 + ㅔ) =====
   // 좌표계: 0 ~ 100 (260px 캔버스 기준 퍼센트)
   // 각 획은 포인트 배열 [[x1,y1], [x2,y2], ...]
+  //
+  // v8: ㅇ·ㅎ의 동그라미는 각진 다각형이 아니라 매끄러운 원으로 그린다.
+  //  - 따라쓰기 점: 12시 방향에서 시작해 반시계 방향으로 한 바퀴 도는 n등분 점 (n+1개, 첫 점 = 끝 점)
+  //  - 안내선: CIRCLE_STROKES 스펙으로 두 개의 반원 호(SVG A)를 그려 진짜 원이 된다.
+  function circleStrokePts(cx, cy, rx, ry, n) {
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = (-Math.PI / 2) - (i / n) * Math.PI * 2; // 12시 → 왼쪽 → 아래 → 오른쪽 → 12시 (반시계)
+      pts.push([Math.round((cx + rx * Math.cos(a)) * 10) / 10, Math.round((cy + ry * Math.sin(a)) * 10) / 10]);
+    }
+    pts.push(pts[0].slice());
+    return pts;
+  }
+  const CIRCLE_STROKES = {
+    'ㅇ': [ { cx: 50, cy: 50, rx: 27, ry: 27 } ],
+    'ㅎ': [ null, null, { cx: 50, cy: 65, rx: 19, ry: 19 } ]
+  };
   const STROKES = {
     'ㄱ': [ [[22,26],[78,26],[78,78]] ],
     'ㄴ': [ [[24,24],[24,74],[78,74]] ],
@@ -1753,13 +1958,13 @@ button.bubble-wish { cursor: pointer; }
     'ㅁ': [ [[24,24],[24,76]], [[24,24],[76,24],[76,76]], [[24,76],[76,76]] ],
     'ㅂ': [ [[26,22],[26,78]], [[74,22],[74,78]], [[26,48],[74,48]], [[26,78],[74,78]] ],
     'ㅅ': [ [[50,22],[22,78]], [[48,46],[78,78]] ],
-    'ㅇ': [ [[50,22],[24,38],[24,62],[50,78],[76,62],[76,38],[50,22]] ],
+    'ㅇ': [ circleStrokePts(50, 50, 27, 27, 48) ],
     'ㅈ': [ [[22,26],[78,26]], [[50,26],[22,78]], [[50,48],[78,78]] ],
     'ㅊ': [ [[50,14],[50,26]], [[22,32],[78,32]], [[50,32],[22,82]], [[50,52],[78,82]] ],
     'ㅋ': [ [[22,26],[78,26],[78,78]], [[24,52],[76,52]] ],
     'ㅌ': [ [[24,24],[76,24]], [[24,50],[74,50]], [[24,24],[24,76],[78,76]] ],
     'ㅍ': [ [[22,24],[78,24]], [[36,24],[36,76]], [[64,24],[64,76]], [[20,76],[80,76]] ],
-    'ㅎ': [ [[50,14],[50,25]], [[20,33],[80,33]], [[50,46],[28,58],[28,74],[50,84],[72,74],[72,58],[50,46]] ],
+    'ㅎ': [ [[50,14],[50,25]], [[20,33],[80,33]], circleStrokePts(50, 65, 19, 19, 48) ],
     'ㅏ': [ [[38,18],[38,82]], [[38,50],[72,50]] ],
     'ㅑ': [ [[38,18],[38,82]], [[38,38],[72,38]], [[38,62],[72,62]] ],
     'ㅓ': [ [[28,50],[62,50]], [[62,18],[62,82]] ],
@@ -2575,25 +2780,32 @@ button.bubble-wish { cursor: pointer; }
   var CONSONANTS = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
   var VOWELS11 = ['ㅏ', 'ㅑ', 'ㅓ', 'ㅕ', 'ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ', 'ㅣ', 'ㅔ'];
 
-  // 1단계: 날짜에 따라 자음의 날(홀수날) / 모음의 날(짝수날) 자동 교대
-  function dayTypeFor(dateStr) {
+  // 1단계: 날짜에 따라 자음의 날 / 모음의 날 자동 교대
+  // v8: 하루 두 번(☀️ 아침 / 🌙 저녁) — 같은 날 아침·저녁은 서로 반대!
+  //   · 아침(am) = 그날의 기본 차례 (2026-12-30처럼 짝수 날 → 자음, 홀수 날 → 모음)
+  //   · 저녁(pm) = 반대 차례 (짝수 날 → 모음, 홀수 날 → 자음)
+  function dayTypeFor(dateStr, session) {
     var n = dayNumOf(dateStr);
-    return ((n % 2) + 2) % 2 === 1 ? 'consonant' : 'vowel';
+    var base = ((n % 2) + 2) % 2 === 1 ? 'consonant' : 'vowel';
+    if (session === 'pm') return base === 'consonant' ? 'vowel' : 'consonant';
+    return base;
   }
 
-  // 2단계: 날짜 시드로 매일 새로운 단어 그림 5개 + 모음 짝 5개
-  function dailyWordIndices(dateStr) {
+  // 2단계: 날짜+세션 시드로 새 문제 — 저녁(pm)은 아침(am)과 겹치지 않는 다음 5개
+  function dailyWordIndices(dateStr, session) {
     var n = dayNumOf(dateStr);
     var len = WORDS.length;
     var s = (((n * 5) % len) + len) % len;
+    if (session === 'pm') s = (s + 5) % len;
     var out = [];
     for (var i = 0; i < 5; i++) out.push(WORD_CYCLE[(s + i) % len]);
     return out;
   }
-  function dailyVowelIndices(dateStr) {
+  function dailyVowelIndices(dateStr, session) {
     var n = dayNumOf(dateStr);
     var len = VOWEL_QS.length;
     var s = (((n * 5) % len) + len) % len;
+    if (session === 'pm') s = (s + 5) % len;
     var out = [];
     for (var i = 0; i < 5; i++) out.push(VOWEL_CYCLE[(s + i) % len]);
     return out;
@@ -2611,10 +2823,13 @@ button.bubble-wish { cursor: pointer; }
     }
     return pool;
   }
-  function getDailyQuiz(dateStr) {
+  // 세션Key('2026-12-30-am' / '2026-12-30-pm')로 문제를 고정한다 → 아침·저녁 문제가 늘 다르다.
+  function getDailyQuiz(dateStr, session) {
+    var sid = (session === 'pm') ? 'pm' : 'am';
+    var seedKey = dateStr + '-' + sid;
     var qs = [];
-    var wRng = mulberry32(hashStr(dateStr + '|word-options'));
-    dailyWordIndices(dateStr).forEach(function(wi, k) {
+    var wRng = mulberry32(hashStr(seedKey + '|word-options'));
+    dailyWordIndices(dateStr, sid).forEach(function(wi, k) {
       var w = WORDS[wi];
       var pool = wordDistractorPool(w.word, wi);
       var picks = seededShuffle(pool, wRng).slice(0, 3);
@@ -2623,8 +2838,8 @@ button.bubble-wish { cursor: pointer; }
         answer: w.word, options: seededShuffle([w.word].concat(picks), wRng)
       });
     });
-    var vRng = mulberry32(hashStr(dateStr + '|vowel-options'));
-    dailyVowelIndices(dateStr).forEach(function(qi, k) {
+    var vRng = mulberry32(hashStr(seedKey + '|vowel-options'));
+    dailyVowelIndices(dateStr, sid).forEach(function(qi, k) {
       var q = VOWEL_QS[qi];
       qs.push({
         type: 'vowel', key: 'v' + k, src: q, answer: q.answer,
@@ -2748,9 +2963,23 @@ button.bubble-wish { cursor: pointer; }
   var showCharName = false;
   var practiceCleared = {};
 
-  var quizInitDate = '';
-  var quizDate = '';
+  var quizInitDate = '';       // 지금 커서(writeIdx·quizIdx…)를 초기화한 세션Key ('2026-12-30-am' …)
+  var quizDate = '';           // 문제 목록 캐시가 어느 세션Key의 것인지
   var quizList = null;
+  // ----- v8: 하루 두 번(☀️ 아침 / 🌙 저녁) 공부 세션 -----
+  //   studySession: ''이면 기기 시각으로 자동 (정오 전 = am, 정오 후 = pm), 약을 누르면 그 칸으로 바꿈
+  var studySession = '';
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  (function() {
+    var saved = ssGet('hg_study_session');
+    if (saved === 'am' || saved === 'pm') studySession = saved;
+  })();
+  var SESSION_IDS = ['am', 'pm'];
+  var SESSION_LABEL = { am: '☀️ 아침', pm: '🌙 저녁' };
+  function autoSessionId() { return (new Date().getHours() < 12) ? 'am' : 'pm'; }
+  function curSession() { return (studySession === 'am' || studySession === 'pm') ? studySession : autoSessionId(); }
+  function normSession(s) { return (s === 'am' || s === 'pm') ? s : curSession(); }
   var quizIdx = 0;
   var quizSelected = null;     // 지금 고른 보기 (정답 입력 전)
   var quizShowHint = false;
@@ -3513,13 +3742,36 @@ button.bubble-wish { cursor: pointer; }
 
   // ============================================================
   //  오늘 공부 — 진행 상태 도우미
+  //  v8: 하루 두 번(☀️ 아침 / 🌙 저녁) 세션별로 따로 저장한다.
+  //   · 새 열쇠: hg_write_progress_am/_pm, hg_stage1_reward_date_am/_pm,
+  //             hg_stage2_progress_am/_pm, hg_stage2_reward_date_am/_pm, stage2_reward_denied_date_am/_pm
+  //   · v7까지의 열쇠(hg_write_progress 등)는 '그날 아침(am)' 칸의 옛 저장값으로 이어 받는다 (날짜가 오늘일 때만).
   // ============================================================
-  function getWriteProgress(today) {
-    var p = lsGetJSON('hg_write_progress', null);
+  function sKey(base, session) { return base + '_' + (session === 'pm' ? 'pm' : 'am'); }
+  function sessionKey(dateStr, session) { return dateStr + '-' + (session === 'pm' ? 'pm' : 'am'); }
+
+  function getWriteProgress(today, session) {
+    var sid = normSession(session);
+    var p = lsGetJSON(sKey('hg_write_progress', sid), null);
+    if (sid === 'am' && (!p || p.date !== today || !Array.isArray(p.chars))) {
+      var lp = lsGetJSON('hg_write_progress', null);            // v7 이전 저장값 → 그날 아침 칸으로 이어 받기
+      if (lp && lp.date === today && Array.isArray(lp.chars)) p = lp;
+    }
     if (!p || p.date !== today || !Array.isArray(p.chars)) return { date: today, chars: [] };
-    return p;
+    return { date: today, chars: p.chars.slice() };
   }
-  var S2_BASE_N = 10;   // 매일 기본 10문제 (단어 그림 5 + 모음 짝 5)
+  function saveWriteProgress(today, session, prog) {
+    lsSet(sKey('hg_write_progress', session), JSON.stringify({ date: today, chars: prog.chars.slice() }));
+  }
+  function stage1Done(today, session) {
+    var sid = normSession(session);
+    if (lsGet(sKey('hg_stage1_reward_date', sid)) === today) return true;
+    return sid === 'am' && lsGet('hg_stage1_reward_date') === today;
+  }
+  function markStage1Done(today, session) {
+    lsSet(sKey('hg_stage1_reward_date', session), today);
+  }
+  var S2_BASE_N = 10;   // 매번 기본 10문제 (단어 그림 5 + 모음 짝 5)
   function validExtraQuestion(q) {
     return !!q && typeof q === 'object' && (q.type === 'word' || q.type === 'vowel') &&
       Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === 'string' && q.options.indexOf(q.answer) !== -1;
@@ -3533,13 +3785,18 @@ button.bubble-wish { cursor: pointer; }
     });
     return out;
   }
-  // 2단계 진행 상태 — 하루치 통째로 한 열쇠(hg_stage2_progress)에 저장.
+  // 2단계 진행 상태 — 세션 하나치 통째로 한 열쇠(hg_stage2_progress_am / _pm)에 저장.
   // { date, solved:[맞힌 번호], answered:[푼 번호(오답 포함)], extra:[추가된 문제들],
   //   wrongCount, noReward, wrongPick:{번호:고른 오답}, added:[문제 추가를 부른 번호], finished }
   // (v2의 { date, solved } 저장값도 그대로 읽는다 → solved 를 answered 로 이어 받는다)
-  function getStage2Progress(today) {
+  function getStage2Progress(today, session) {
+    var sid = normSession(session);
     var fb = { date: today, solved: [], answered: [], extra: [], wrongCount: 0, noReward: false, wrongPick: {}, added: [], finished: false };
-    var p = lsGetJSON('hg_stage2_progress', null);
+    var p = lsGetJSON(sKey('hg_stage2_progress', sid), null);
+    if (sid === 'am' && (!p || p.date !== today || !Array.isArray(p.solved))) {
+      var lp = lsGetJSON('hg_stage2_progress', null);           // v7 이전 저장값 → 그날 아침 칸으로 이어 받기
+      if (lp && lp.date === today && Array.isArray(lp.solved)) p = lp;
+    }
     if (!p || p.date !== today || !Array.isArray(p.solved)) return fb;
     var extra = [];
     if (Array.isArray(p.extra)) p.extra.forEach(function(q) { if (validExtraQuestion(q)) extra.push(q); });
@@ -3563,13 +3820,25 @@ button.bubble-wish { cursor: pointer; }
     var finished = !!p.finished || (total > 0 && answered.length >= total);
     return { date: today, solved: solved, answered: answered, extra: extra, wrongCount: wrongCount, noReward: noReward, wrongPick: wrongPick, added: added, finished: finished };
   }
-  function saveStage2Progress(today, s2) {
-    lsSet('hg_stage2_progress', JSON.stringify({
+  function saveStage2Progress(today, session, s2) {
+    lsSet(sKey('hg_stage2_progress', session), JSON.stringify({
       date: today, solved: s2.solved, answered: s2.answered, extra: s2.extra,
       wrongCount: s2.wrongCount, noReward: !!s2.noReward, wrongPick: s2.wrongPick,
       added: s2.added || [], finished: !!s2.finished
     }));
   }
+  function stage2Done(today, session) {
+    var sid = normSession(session);
+    if (lsGet(sKey('hg_stage2_reward_date', sid)) === today) return true;
+    return sid === 'am' && lsGet('hg_stage2_reward_date') === today;
+  }
+  function stage2Denied(today, session) {
+    var sid = normSession(session);
+    if (lsGet(sKey('stage2_reward_denied_date', sid)) === today) return true;
+    return sid === 'am' && lsGet('stage2_reward_denied_date') === today;
+  }
+  function markStage2Done(today, session) { lsSet(sKey('hg_stage2_reward_date', session), today); }
+  function markStage2Denied(today, session) { lsSet(sKey('stage2_reward_denied_date', session), today); }
   function firstUnsolved(solved) {
     for (var i = 0; i < S2_BASE_N; i++) if (solved.indexOf(i) === -1) return i;
     return 'done';
@@ -3579,22 +3848,25 @@ button.bubble-wish { cursor: pointer; }
     for (var i = 0; i < total; i++) if (s2.answered.indexOf(i) === -1) return i;
     return 'done';
   }
-  function getTodayQuiz() {
-    var today = todayStr();
-    if (quizDate !== today || !quizList) {
-      quizDate = today;
-      quizList = getDailyQuiz(today);
+  function getTodayQuiz(session, today) {
+    today = today || todayStr();
+    var sid = normSession(session);
+    var key = sessionKey(today, sid);
+    if (quizDate !== key || !quizList) {
+      quizDate = key;
+      quizList = getDailyQuiz(today, sid);
     }
     return quizList;
   }
-  function stage2Queue(today, s2) {
-    return getTodayQuiz().concat((s2 && s2.extra) ? s2.extra : []);
+  function stage2Queue(today, s2, session) {
+    return getTodayQuiz(session, today).concat((s2 && s2.extra) ? s2.extra : []);
   }
-  // 오답을 냈을 때 오늘의 문제 목록에 더할 새 문제 1개를 고른다.
+  // 오답을 냈을 때 그 세션의 문제 목록에 더할 새 문제 1개를 고른다.
   // 틀린 문제와 같은 종류(그림 단어 → 그림 단어 / 모음 짝 → 모음 짝)를 먼저,
-  // 그 풀이 다 떨어졌으면 다른 풀에서 고른다. 오늘 목록에 이미 있는 문제는 절대 다시 넣지 않는다.
-  function makeExtraQuestion(today, s2, missedType) {
-    var queue = stage2Queue(today, s2);
+  // 그 풀이 다 떨어졌으면 다른 풀에서 고른다. 그 세션 목록에 이미 있는 문제는 절대 다시 넣지 않는다.
+  function makeExtraQuestion(today, s2, missedType, session) {
+    var sid = normSession(session);
+    var queue = stage2Queue(today, s2, sid);
     var usedWords = {}, usedVowels = {};
     queue.forEach(function(q) {
       if (!q) return;
@@ -3605,7 +3877,7 @@ button.bubble-wish { cursor: pointer; }
       }
     });
     var want = (missedType === 'vowel') ? 'vowel' : 'word';
-    var seedBase = today + '|extra|' + queue.length + '|' + s2.wrongCount;
+    var seedBase = sessionKey(today, sid) + '|extra|' + queue.length + '|' + s2.wrongCount;
     for (var attempt = 0; attempt < 2; attempt++) {
       var kind = attempt === 0 ? want : (want === 'word' ? 'vowel' : 'word');
       var q = null;
@@ -3638,31 +3910,30 @@ button.bubble-wish { cursor: pointer; }
     }
     return null;
   }
-  // 오늘 문제를 모두 풀었을 때 — 3번 이상 틀렸으면 보상 없음, 2번 이하면 +100원(하루 한 번)
-  function finalizeStage2(today, s2) {
+  // 그 세션의 문제를 모두 풀었을 때 — 3번 이상 틀렸으면 그 세션 보상 없음, 2번 이하면 +100원(세션마다 한 번)
+  function finalizeStage2(today, s2, session) {
+    var sid = normSession(session);
     s2.finished = true;
     if (s2.wrongCount >= 3) {
       s2.noReward = true;
-      lsSet('stage2_reward_denied_date', today);
+      markStage2Denied(today, sid);
       quizJustRewarded = false;
       return;
     }
-    if (lsGet('hg_stage2_reward_date') !== today && lsGet('stage2_reward_denied_date') !== today) {
-      lsSet('hg_stage2_reward_date', today);
+    if (!stage2Done(today, sid) && !stage2Denied(today, sid)) {
+      markStage2Done(today, sid);
       addWallet(100);
       playCoin();
       quizJustRewarded = true;
       showToast('🪙 오늘 용돈 100원 받았어요!');
     }
   }
-  function ensureStudyToday() {
-    var today = todayStr();
-    if (quizInitDate === today) return;
-    quizInitDate = today;
-    studySub = 'write';
-    var dt = dayTypeFor(today);
+  // 세션(날짜+아침/저녁)이 바뀌었을 때 그 세션의 쓰기·퀴즈 커서를 그 세션의 저장값에서 다시 채운다
+  function initStudySessionState(today, session) {
+    var sid = normSession(session);
+    var dt = dayTypeFor(today, sid);
     var assigned = dt === 'consonant' ? CONSONANTS : VOWELS11;
-    var prog = getWriteProgress(today);
+    var prog = getWriteProgress(today, sid);
     var idx = 0;
     for (var i = 0; i < assigned.length; i++) {
       if (prog.chars.indexOf(assigned[i]) === -1) { idx = i; break; }
@@ -3673,7 +3944,7 @@ button.bubble-wish { cursor: pointer; }
     strokeDone = false;
     showCharName = false;
     practiceCleared = {};
-    var s2 = getStage2Progress(today);
+    var s2 = getStage2Progress(today, sid);
     quizIdx = s2.finished ? 'done' : firstUnanswered(s2);
     quizSelected = null;
     quizShowHint = false;
@@ -3687,10 +3958,52 @@ button.bubble-wish { cursor: pointer; }
     practicePick = '';
     practiceSelected = null;
   }
+  function ensureStudyToday() {
+    var today = todayStr();
+    var sid = curSession();
+    var key = sessionKey(today, sid);
+    if (quizInitDate === key) return;
+    var prevDate = quizInitDate ? String(quizInitDate).slice(0, 10) : '';
+    quizInitDate = key;
+    if (prevDate !== today) studySub = 'write';   // 날이 바뀌면 글자 쓰기부터
+    initStudySessionState(today, sid);
+  }
 
   // ============================================================
   //  오늘 공부 — 1단계 글자 쓰기
   // ============================================================
+  // v8: 둥근 획(ㅇ·ㅎ의 동그라미)은 안내선을 진짜 원호(SVG A)로 그리고,
+  //     시작점·진행 방향 화살표·되돌아오는 곳(노란 테두리)을 보여 준다.
+  function circleSpecOf(ch, idx) {
+    var arr = (typeof CIRCLE_STROKES !== 'undefined' && CIRCLE_STROKES) ? CIRCLE_STROKES[ch] : null;
+    return (arr && arr[idx]) ? arr[idx] : null;
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function circlePathD(spec) {
+    var top = r1(spec.cy - spec.ry), bot = r1(spec.cy + spec.ry);
+    return 'M ' + r1(spec.cx) + ' ' + top +
+      ' A ' + spec.rx + ' ' + spec.ry + ' 0 1 0 ' + r1(spec.cx) + ' ' + bot +
+      ' A ' + spec.rx + ' ' + spec.ry + ' 0 1 0 ' + r1(spec.cx) + ' ' + top + ' Z';
+  }
+  function strokePathD(ch, idx, pts) {
+    var spec = circleSpecOf(ch, idx);
+    if (spec) return circlePathD(spec);
+    return pts.map(function(p, i) { return (i === 0 ? 'M ' + p[0] + ' ' + p[1] : 'L ' + p[0] + ' ' + p[1]); }).join(' ');
+  }
+  // 12시 방향에서 반시계로 fromTopDeg 만큼 간 지점의 진행 방향(접선) 화살표
+  function circleArrowD(spec, fromTopDeg) {
+    var t = (fromTopDeg || 45) * Math.PI / 180;
+    var px = spec.cx - spec.rx * Math.sin(t), py = spec.cy - spec.ry * Math.cos(t);
+    var tx = -spec.rx * Math.cos(t), ty = spec.ry * Math.sin(t);
+    var len = Math.sqrt(tx * tx + ty * ty) || 1;
+    tx /= len; ty /= len;
+    var nx = -ty, ny = tx;
+    var tip = [px + tx * 5.4, py + ty * 5.4];
+    var b1 = [px - tx * 3.6 + nx * 4.6, py - ty * 3.6 + ny * 4.6];
+    var b2 = [px - tx * 3.6 - nx * 4.6, py - ty * 3.6 - ny * 4.6];
+    return 'M ' + r1(tip[0]) + ' ' + r1(tip[1]) + ' L ' + r1(b1[0]) + ' ' + r1(b1[1]) + ' L ' + r1(b2[0]) + ' ' + r1(b2[1]) + ' Z';
+  }
+
   function writeSectionHtml(today, dt, assigned, prog, writtenAssigned, s1done) {
     var side = writeSide || dt;
     var list = side === 'consonant' ? CONSONANTS : VOWELS11;
@@ -3708,7 +4021,7 @@ button.bubble-wish { cursor: pointer; }
     }).join('');
 
     var guidePaths = strokes.map(function(pts, idx) {
-      var d = pts.map(function(p, i) { return (i === 0 ? 'M ' + p[0] + ' ' + p[1] : 'L ' + p[0] + ' ' + p[1]); }).join(' ');
+      var d = strokePathD(ch, idx, pts);
       var isDoneS = idx < curStrokeStep || strokeDone;
       var isCur = idx === curStrokeStep && !strokeDone;
       var color = isDoneS ? '#4CCB82' : (isCur ? '#FF64AA' : '#E2D8EB');
@@ -3716,14 +4029,21 @@ button.bubble-wish { cursor: pointer; }
       return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (isDoneS ? 10 : 9) + '" stroke-linecap="round" stroke-linejoin="round"' + dash + '/>';
     }).join('');
 
+    var curSpec = circleSpecOf(ch, curStrokeStep);
     var curMarker = '';
     if (!strokeDone && curStrokeStep < strokes.length) {
       var pts = strokes[curStrokeStep];
       var start = pts[0];
       var end = pts[pts.length - 1];
       curMarker = '<circle cx="' + start[0] + '" cy="' + start[1] + '" r="7.5" fill="#FF64AA" stroke="#FFF" stroke-width="2"/>' +
-        '<text x="' + start[0] + '" y="' + (start[1] + 2.8) + '" text-anchor="middle" font-size="8.5" font-family="Jua" fill="#FFF">' + (curStrokeStep + 1) + '</text>' +
-        '<circle cx="' + end[0] + '" cy="' + end[1] + '" r="4" fill="#FFB830"/>';
+        '<text x="' + start[0] + '" y="' + (start[1] + 2.8) + '" text-anchor="middle" font-size="8.5" font-family="Jua" fill="#FFF">' + (curStrokeStep + 1) + '</text>';
+      if (curSpec) {
+        // 동그라미: 시작점(분홍)에서 노란 화살표 방향(반시계)으로 한 바퀴 돌아 노란 테두리로 되돌아와 닫는다
+        curMarker += '<circle cx="' + r1(curSpec.cx) + '" cy="' + r1(curSpec.cy - curSpec.ry) + '" r="11.5" fill="none" stroke="#FFB830" stroke-width="2.4"/>' +
+          '<path d="' + circleArrowD(curSpec, 45) + '" fill="#FFB830" stroke="#FFF" stroke-width="1.4" stroke-linejoin="round"/>';
+      } else {
+        curMarker += '<circle cx="' + end[0] + '" cy="' + end[1] + '" r="4" fill="#FFB830"/>';
+      }
     }
 
     var remaining = 0;
@@ -3737,12 +4057,12 @@ button.bubble-wish { cursor: pointer; }
       else if (!isTodaySide) nextLabel = '👉 다음 연습 글자';
     }
 
-    var reward = (isTodaySide && s1done) ? '<div class="reward-banner">🎉 1단계 완주 보상 +100원 받았어요!</div>' : '';
+    var reward = (isTodaySide && s1done) ? '<div class="reward-banner">🎉 ' + SESSION_LABEL[normSession()] + ' 1단계 완주 보상 +100원 받았어요!</div>' : '';
     var practiceNote = !isTodaySide
-      ? '<div class="practice-note">지금은 연습이에요. 오늘의 보상(1단계 +100원)은 ' + assignedLabel + ' 전체 ' + assigned.length + '자를 다 쓰면 받아요!</div>'
+      ? '<div class="practice-note">지금은 연습이에요. 이번 공부의 보상(1단계 +100원)은 ' + assignedLabel + ' 전체 ' + assigned.length + '자를 다 쓰면 받아요!</div>'
       : '';
 
-    var head = '<div class="card-head"><h2 class="sec-title">1단계 · 오늘의 글자 쓰기</h2>' +
+    var head = '<div class="card-head"><h2 class="sec-title">1단계 · ' + SESSION_LABEL[normSession()] + ' 글자 쓰기</h2>' +
       '<span class="badge">오늘: ' + assignedLabel + ' 전체 ' + assigned.length + '자 (' + writtenAssigned + '/' + assigned.length + ')</span></div>' +
       '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
 
@@ -3758,13 +4078,15 @@ button.bubble-wish { cursor: pointer; }
           '<line x1="0" y1="50" x2="100" y2="50" stroke="#F5D9E6" stroke-width="1" stroke-dasharray="3 3"/>' +
           guidePaths + curMarker +
         '</svg>' +
-        '<canvas id="trace-canvas" width="260" height="260"></canvas>' +
+        '<canvas id="trace-canvas" width="520" height="520"></canvas>' +
       '</div>' +
       (strokeDone
         ? '<div class="answer-feedback">🎉 ‘' + ch + '’ 완벽하게 썼어요! ' + (isTodaySide ? '(오늘 글자 완료 ✓)' : '(연습 완료)') + '</div>'
-        : '<div class="write-tip">분홍 동그라미 ' + (curStrokeStep + 1) + '번에서 노란 점까지 순서대로 따라 써 보세요!</div>') +
+        : '<div class="write-tip">' + (curSpec
+            ? '분홍 동그라미 ' + (curStrokeStep + 1) + '번에서 시작해 노란 화살표 쪽으로 둥글게 한 바퀴 그려 보세요!'
+            : '분홍 동그라미 ' + (curStrokeStep + 1) + '번에서 노란 점까지 순서대로 따라 써 보세요!') + '</div>') +
       '<div class="trace-actions">' +
-        '<button class="sub-btn" type="button" id="stroke-name">' + (showCharName ? ('💡 ' + ch + ' (' + (CHAR_NAMES[ch] || '') + ')') : ('💡 ‘' + ch + '’ 이름 보기')) + '</button>' +
+        '<button class="sub-btn" type="button" id="stroke-name">' + (showCharName ? ('💡 ' + ch + ' (' + (CHAR_NAMES[ch] || '') + ')') : '💡 이름 보기') + '</button>' +
         '<button class="sub-btn" type="button" id="stroke-reset">🔄 다시 쓰기</button>' +
       '</div>' +
       (strokeDone ? '<button class="next-btn" type="button" id="next-char-btn">' + nextLabel + '</button>' : '');
@@ -3777,7 +4099,7 @@ button.bubble-wish { cursor: pointer; }
     var canvas = document.getElementById('trace-canvas');
     if (!canvas || strokeDone) return;
     var today = todayStr();
-    var dt = dayTypeFor(today);
+    var dt = dayTypeFor(today, curSession());
     var side = writeSide || dt;
     var list = side === 'consonant' ? CONSONANTS : VOWELS11;
     var ch = list[writeIdx];
@@ -3787,6 +4109,9 @@ button.bubble-wish { cursor: pointer; }
     if (!ctx) return;
     var drawing = false;
     var pathPts = [];
+    // v8: 캔버스 해상도(520)가 커져도 좌표·굵기는 260 기준 그대로 쓴다 (태블릿에서 동그라미가 또렷하게)
+    var RES = canvas.width || 520;
+    var K = RES / 260;
 
     function getPos(e) {
       var rect = canvas.getBoundingClientRect();
@@ -3795,8 +4120,8 @@ button.bubble-wish { cursor: pointer; }
       var rw = rect.width || 260;
       var rh = rect.height || 260;
       return {
-        px: ((clientX - rect.left) / rw) * 260,
-        py: ((clientY - rect.top) / rh) * 260,
+        px: ((clientX - rect.left) / rw) * RES,
+        py: ((clientY - rect.top) / rh) * RES,
         nx: ((clientX - rect.left) / rw) * 100,
         ny: ((clientY - rect.top) / rh) * 100
       };
@@ -3807,7 +4132,7 @@ button.bubble-wish { cursor: pointer; }
       drawing = true;
       var p = getPos(e);
       pathPts = [p];
-      ctx.lineWidth = 18;
+      ctx.lineWidth = 18 * K;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.strokeStyle = '#FF64AA';
@@ -3825,7 +4150,7 @@ button.bubble-wish { cursor: pointer; }
     function endDraw(e) {
       if (!drawing) return;
       drawing = false;
-      ctx.clearRect(0, 0, 260, 260);
+      ctx.clearRect(0, 0, RES, RES);
       var targetStroke = strokes[curStrokeStep];
       if (!targetStroke) return;
       var startTarget = targetStroke[0];
@@ -3873,19 +4198,20 @@ button.bubble-wish { cursor: pointer; }
       lsSet('hangul_play_chars', JSON.stringify(cc));
     }
     var today = todayStr();
-    var dt = dayTypeFor(today);
+    var sid = curSession();
+    var dt = dayTypeFor(today, sid);
     var side = writeSide || dt;
     if (side === dt) {
-      var prog = getWriteProgress(today);
+      var prog = getWriteProgress(today, sid);
       if (prog.chars.indexOf(ch) === -1) {
         prog.chars.push(ch);
-        lsSet('hg_write_progress', JSON.stringify(prog));
+        saveWriteProgress(today, sid, prog);
       }
       var assigned = dt === 'consonant' ? CONSONANTS : VOWELS11;
       var doneN = 0;
       for (var i = 0; i < assigned.length; i++) if (prog.chars.indexOf(assigned[i]) !== -1) doneN++;
-      if (doneN >= assigned.length && lsGet('hg_stage1_reward_date') !== today) {
-        lsSet('hg_stage1_reward_date', today);
+      if (doneN >= assigned.length && !stage1Done(today, sid)) {
+        markStage1Done(today, sid);
         addWallet(100);
         playCoin();
         showToast('🎉 1단계 완주 보상 +100원 받았어요!');
@@ -3897,10 +4223,11 @@ button.bubble-wish { cursor: pointer; }
 
   function onNextChar() {
     var today = todayStr();
-    var dt = dayTypeFor(today);
+    var sid = curSession();
+    var dt = dayTypeFor(today, sid);
     var side = writeSide || dt;
     var list = side === 'consonant' ? CONSONANTS : VOWELS11;
-    var prog = getWriteProgress(today);
+    var prog = getWriteProgress(today, sid);
     var remaining = [];
     for (var i = 0; i < list.length; i++) {
       var cleared = side === dt ? (prog.chars.indexOf(list[i]) !== -1) : !!practiceCleared[list[i]];
@@ -4050,34 +4377,38 @@ button.bubble-wish { cursor: pointer; }
   }
 
   function donePanelHtml(today, s2, s2rewarded) {
+    var sid = curSession();
+    var nextHint = sid === 'am'
+      ? '🌙 저녁 공부에 또 새로운 10문제가 기다려요.'
+      : '내일 ☀️ 아침에 또 새로운 10문제가 와요.';
     var total = S2_BASE_N + s2.extra.length;
     var denied = (s2.wrongCount >= 3) || s2.noReward;
     var emoji, title, sub;
     if (denied) {
       emoji = '💪';
       title = '오늘의 문제를 모두 풀었어요!';
-      sub = '3번 이상 틀려서 오늘은 용돈 보상이 없어요. 내일 다시 도전해 봐요!';
+      sub = '3번 이상 틀려서 오늘은 용돈 보상이 없어요. ' + (sid === 'am' ? '🌙 저녁 공부는 새 마음으로 다시 도전할 수 있어요!' : '내일 ☀️ 아침에 다시 도전해 봐요!');
     } else if (s2.wrongCount === 0) {
       emoji = '🎉';
       title = '오늘의 ' + total + '문제를 모두 맞혔어요!';
-      sub = '오늘 용돈 100원 받았어요! 내일 또 새로운 10문제가 기다려요.';
+      sub = '오늘 용돈 100원 받았어요! ' + nextHint;
     } else {
       emoji = '🎉';
       title = '오늘의 도전 완료!';
       sub = (s2.wrongCount === 1 ? '1번 틀리고' : '2번 틀리고') + ' 끝까지 풀었어요! ' +
-        (s2rewarded ? '오늘 용돈 100원 받았어요! 내일 또 새로운 10문제가 와요!' : '오늘의 보상은 이미 받았어요.');
+        (s2rewarded ? '오늘 용돈 100원 받았어요! ' + nextHint : '오늘의 보상은 이미 받았어요.');
     }
     return '<div class="done-panel' + (denied ? ' denied' : '') + '">' +
       '<div class="dp-emoji">' + emoji + '</div>' +
       '<div class="dp-title">' + title + '</div>' +
       '<div class="dp-sub">' + sub + '</div>' +
-      (denied ? '' : ('<div class="dp-stat">오늘 결과 · 맞힘 ' + s2.solved.length + ' / ' + total + ' · 틀림 ' + s2.wrongCount + ' / 3' + (s2.extra.length ? (' · 추가 문제 ' + s2.extra.length + '개') : '') + '</div>')) +
-      (denied ? ('<div class="dp-stat">오늘 결과 · 맞힘 ' + s2.solved.length + ' / ' + total + ' · 틀림 ' + s2.wrongCount + ' / 3</div>') : '') +
+      (denied ? '' : ('<div class="dp-stat">' + SESSION_LABEL[sid] + ' 결과 · 맞힘 ' + s2.solved.length + ' / ' + total + ' · 틀림 ' + s2.wrongCount + ' / 3' + (s2.extra.length ? (' · 추가 문제 ' + s2.extra.length + '개') : '') + '</div>')) +
+      (denied ? ('<div class="dp-stat">' + SESSION_LABEL[sid] + ' 결과 · 맞힘 ' + s2.solved.length + ' / ' + total + ' · 틀림 ' + s2.wrongCount + ' / 3</div>') : '') +
       '<div class="row">' +
         '<button class="next-btn" type="button" data-practice-start="1">🎈 자유 연습하기</button>' +
         '<button class="sub-btn" type="button" data-goto="room">🏠 내 방 가기</button>' +
       '</div>' +
-      '<div class="note">위의 번호를 누르면 오늘 문제를 다시 볼 수 있어요.</div>' +
+      '<div class="note">위의 번호를 누르면 이번 공부의 문제를 다시 볼 수 있어요.</div>' +
       '</div>';
   }
 
@@ -4122,7 +4453,8 @@ button.bubble-wish { cursor: pointer; }
 
   function quizSectionHtml(today, dt, s2, s2rewarded) {
     if (practiceOn) return practiceSectionHtml();
-    var list = stage2Queue(today, s2);
+    var sid = curSession();
+    var list = stage2Queue(today, s2, sid);
     var total = list.length;
     var wordIdx = [], vowelIdx = [];
     list.forEach(function(q, i) { if (q.type === 'word') wordIdx.push(i); else vowelIdx.push(i); });
@@ -4154,7 +4486,7 @@ button.bubble-wish { cursor: pointer; }
           '<span class="cb-count">문제 <b>' + posN + '</b> / ' + total + '</span>' +
           wrongChipHtml(s2.wrongCount, s2.noReward) +
         '</div>' +
-        '<div class="cb-sub">그림 단어 + 모음 짝 · 총 ' + total + '문제 · <b>3번 이상</b> 틀리면 오늘은 용돈이 없어요!</div>' +
+        '<div class="cb-sub">' + SESSION_LABEL[sid] + ' · 그림 단어 + 모음 짝 · 총 ' + total + '문제 · <b>3번 이상</b> 틀리면 이번 공부 용돈이 없어요!</div>' +
         warn +
       '</div>';
 
@@ -4196,7 +4528,7 @@ button.bubble-wish { cursor: pointer; }
       }
     }
     return '<section class="card quiz-card">' +
-      '<div class="card-head"><h2 class="sec-title">2단계 · 오늘의 문제</h2><span class="badge pink">단어 그림 5 + 모음 짝 5</span></div>' +
+      '<div class="card-head"><h2 class="sec-title">2단계 · 오늘의 문제</h2><span class="badge pink">' + SESSION_LABEL[sid] + ' · 단어 그림 5 + 모음 짝 5</span></div>' +
       dotsHtml + banner + inner +
       '</section>';
   }
@@ -4233,7 +4565,7 @@ button.bubble-wish { cursor: pointer; }
     playPop();
     if (isPractice) { nextPracticeQuestion(); return; }
     var today = todayStr();
-    var s2 = getStage2Progress(today);
+    var s2 = getStage2Progress(today, curSession());
     if (s2.answered.length >= S2_BASE_N + s2.extra.length) { clearQuizAuto(); quizIdx = 'done'; quizSelected = null; renderStudy(); return; }
     advanceStage2();
   }
@@ -4264,7 +4596,7 @@ button.bubble-wish { cursor: pointer; }
   function advanceStage2() {
     clearQuizAuto();
     var today = todayStr();
-    var s2 = getStage2Progress(today);
+    var s2 = getStage2Progress(today, curSession());
     var next = s2.finished ? 'done' : firstUnanswered(s2);
     quizSelected = null;
     quizShowHint = false;
@@ -4293,7 +4625,8 @@ button.bubble-wish { cursor: pointer; }
 
   function submitStage2Answer(q, val) {
     var today = todayStr();
-    var s2 = getStage2Progress(today);
+    var sid = curSession();
+    var s2 = getStage2Progress(today, sid);
     if (quizIdx === 'done' || s2.answered.indexOf(quizIdx) !== -1) return;
     if (!val) { showToast('먼저 답을 골라 주세요!'); return; }
     if (val === q.answer) {
@@ -4306,8 +4639,8 @@ button.bubble-wish { cursor: pointer; }
       playDingDong();
       speakWord(q.type === 'word' ? q.word : q.answer);
       var totalNow = S2_BASE_N + s2.extra.length;
-      if (s2.answered.length >= totalNow) finalizeStage2(today, s2);
-      saveStage2Progress(today, s2);
+      if (s2.answered.length >= totalNow) finalizeStage2(today, s2, sid);
+      saveStage2Progress(today, sid, s2);
       scheduleQuizAuto('quiz', quizIdx, advanceStage2);
       renderStudy();
     } else {
@@ -4317,9 +4650,9 @@ button.bubble-wish { cursor: pointer; }
       s2.wrongPick[quizIdx] = val;
       if (s2.wrongCount >= 3) {
         s2.noReward = true;
-        lsSet('stage2_reward_denied_date', today);
+        markStage2Denied(today, sid);
       }
-      var extraQ = makeExtraQuestion(today, s2, q.type);
+      var extraQ = makeExtraQuestion(today, s2, q.type, sid);
       if (extraQ) {
         s2.extra.push(extraQ);
         s2.added.push(quizIdx);
@@ -4329,8 +4662,8 @@ button.bubble-wish { cursor: pointer; }
       quizHintMode = null;
       playBoing();
       var totalAfter = S2_BASE_N + s2.extra.length;
-      if (s2.answered.length >= totalAfter) finalizeStage2(today, s2);
-      saveStage2Progress(today, s2);
+      if (s2.answered.length >= totalAfter) finalizeStage2(today, s2, sid);
+      saveStage2Progress(today, sid, s2);
       if (extraQ) showToast('➕ 문제가 1개 더 추가됐어요! (총 ' + totalAfter + '문제)');
       else showToast('틀렸어요! 정답을 확인해 봐요');
       renderStudy();
@@ -4340,33 +4673,76 @@ button.bubble-wish { cursor: pointer; }
   // ============================================================
   //  오늘 공부 — 화면 + 바인딩
   // ============================================================
+  function sessionStatusFor(today, sid) {
+    var dt = dayTypeFor(today, sid);
+    var a1 = stage1Done(today, sid);
+    var a2 = stage2Done(today, sid);
+    var denied2 = !a2 && stage2Denied(today, sid);
+    var earn = (a1 ? 100 : 0) + (a2 ? 100 : 0);
+    return {
+      sid: sid, dt: dt, a1: a1, a2: a2, denied2: denied2, earn: earn, complete: earn >= 200,
+      letters: dt === 'consonant' ? '자음 14자' : '모음 11자'
+    };
+  }
+
   function renderStudy() {
     var view = document.getElementById('view');
     ensureStudyToday();
     var today = todayStr();
-    var dt = dayTypeFor(today);
+    var sid = curSession();
+    var dt = dayTypeFor(today, sid);
     var assigned = dt === 'consonant' ? CONSONANTS : VOWELS11;
-    var prog = getWriteProgress(today);
+    var prog = getWriteProgress(today, sid);
     var writtenAssigned = assigned.filter(function(c) { return prog.chars.indexOf(c) !== -1; }).length;
-    var s1done = lsGet('hg_stage1_reward_date') === today;
-    var s2 = getStage2Progress(today);
+    var s1done = stage1Done(today, sid);
+    var s2 = getStage2Progress(today, sid);
     var answeredN = s2.answered.length;
     var totalN = S2_BASE_N + s2.extra.length;
-    var s2rewarded = lsGet('hg_stage2_reward_date') === today;
-    var s2denied = !s2rewarded && (s2.noReward || s2.wrongCount >= 3);
-    var todayEarn = (s1done ? 100 : 0) + (s2rewarded ? 100 : 0);
+    var s2rewarded = stage2Done(today, sid);
+    var s2denied = !s2rewarded && (s2.noReward || s2.wrongCount >= 3 || stage2Denied(today, sid));
+    var amI = sessionStatusFor(today, 'am');
+    var pmI = sessionStatusFor(today, 'pm');
+    var todayEarn = amI.earn + pmI.earn;
+
+    function earnChipClass(st) {
+      if (st.complete) return ' on';
+      if (st.earn > 0) return ' part';
+      if (st.denied2 && !st.a1) return ' off';
+      return '';
+    }
+    function earnChipHtml(st) {
+      var label = (st.sid === 'am' ? '☀️ 아침 ' : '🌙 저녁 ') + st.earn + '/200원' + (st.complete ? ' ✓' : '');
+      return '<span class="earn-chip' + earnChipClass(st) + '">' + label + '</span>';
+    }
+    function sessionPillHtml(st) {
+      var active = st.sid === sid;
+      var cls = 'session-pill ' + st.sid + (active ? ' active' : '') + (st.complete ? ' complete' : '');
+      var badge = st.complete
+        ? '<span class="sp-badge done">완료 ✓ +200원</span>'
+        : (st.earn > 0 ? '<span class="sp-badge part">' + st.earn + '/200원</span>' : '<span class="sp-badge">0/200원</span>');
+      return '<button class="' + cls + '" type="button" data-session="' + st.sid + '" role="tab" aria-selected="' + (active ? 'true' : 'false') + '">' +
+        '<span class="sp-top"><span class="sp-title">' + (st.sid === 'am' ? '☀️ 아침 공부' : '🌙 저녁 공부') + '</span>' +
+          (st.sid === autoSessionId() ? '<span class="sp-now">지금 시간</span>' : '') + '</span>' +
+        '<span class="sp-sub">' + st.letters + (st.a1 ? ' · 글자 완료 ✓' : '') + '</span>' +
+        badge +
+        '</button>';
+    }
 
     var summary =
       '<section class="study-top">' +
         '<div class="st-date">오늘 <b>' + prettyDate(today) + '</b> <span class="num">' + today + '</span></div>' +
         '<div class="st-wallet"><span class="label">오늘 지갑 잔액</span><b>' + fmtWon(wallet) + '원</b></div>' +
-        '<div class="st-earn"><span class="label">오늘 번 용돈</span><b>' + todayEarn + '원</b><span class="of">/ 200원</span>' +
+        '<div class="st-earn"><span class="label">오늘 번 용돈</span><b>' + todayEarn + '원</b><span class="of">/ 400원</span>' +
           '<span class="earn-chips">' +
-            '<span class="earn-chip' + (s1done ? ' on' : '') + '">1단계 +100원' + (s1done ? ' ✓' : '') + '</span>' +
-            '<span class="earn-chip' + (s2rewarded ? ' on' : (s2denied ? ' off' : '')) + '">' + (s2denied ? '2단계 보상 없음' : ('2단계 +100원' + (s2rewarded ? ' ✓' : ''))) + '</span>' +
+            earnChipHtml(amI) + earnChipHtml(pmI) +
           '</span>' +
         '</div>' +
       '</section>';
+
+    var sessionSwitch =
+      '<div class="session-switch" role="tablist" aria-label="아침·저녁 공부 고르기">' +
+        sessionPillHtml(amI) + sessionPillHtml(pmI) +
+      '</div>';
 
     var subTabs =
       '<div class="sub-tabs">' +
@@ -4378,7 +4754,7 @@ button.bubble-wish { cursor: pointer; }
       ? writeSectionHtml(today, dt, assigned, prog, writtenAssigned, s1done)
       : quizSectionHtml(today, dt, s2, s2rewarded);
 
-    view.innerHTML = '<div class="study-wrap">' + summary + subTabs + body + '</div>';
+    view.innerHTML = '<div class="study-wrap">' + summary + sessionSwitch + subTabs + body + '</div>';
     bindStudy(today, dt);
     if (studySub === 'write') setupStrokeCanvas();
   }
@@ -4387,6 +4763,18 @@ button.bubble-wish { cursor: pointer; }
     var view = document.getElementById('view');
     view.querySelectorAll('[data-goto]').forEach(function(btn) {
       btn.onclick = function() { switchTab(btn.getAttribute('data-goto')); };
+    });
+    view.querySelectorAll('[data-session]').forEach(function(btn) {
+      btn.onclick = function() {
+        var s = btn.getAttribute('data-session');
+        if (s !== 'am' && s !== 'pm') return;
+        if (s === curSession()) return;
+        clearQuizAuto();
+        studySession = s;
+        ssSet('hg_study_session', s);        // 같은 탭에서 새로고침해도 보던 칸을 그대로
+        playPop();
+        renderStudy();
+      };
     });
     view.querySelectorAll('[data-sub]').forEach(function(btn) {
       btn.onclick = function() {
@@ -4406,8 +4794,8 @@ button.bubble-wish { cursor: pointer; }
           playPop();
           var list = s === 'consonant' ? CONSONANTS : VOWELS11;
           var t = todayStr();
-          var d = dayTypeFor(t);
-          var p = getWriteProgress(t);
+          var d = dayTypeFor(t, curSession());
+          var p = getWriteProgress(t, curSession());
           var idx = 0;
           if (s === d) {
             for (var i = 0; i < list.length; i++) {
@@ -4742,7 +5130,7 @@ button.bubble-wish { cursor: pointer; }
   // 검증용 읽기 전용 열쇠 (화면에는 보이지 않음)
   if (typeof window !== 'undefined') {
     window.__HG = {
-      version: '7.0.0',
+      version: '8.0.0',
       CHARACTERS: CHARACTERS,
       getChar: getChar,
       OUTFIT_IDS: OUTFIT_IDS,
@@ -4786,6 +5174,13 @@ button.bubble-wish { cursor: pointer; }
       furnIconSvg: furnIconSvg,
       getStage2Progress: getStage2Progress,
       stage2Queue: stage2Queue,
+      getWriteProgress: getWriteProgress,
+      stage1Done: stage1Done,
+      stage2Done: stage2Done,
+      stage2Denied: stage2Denied,
+      curSession: curSession,
+      autoSessionId: autoSessionId,
+      sessionKey: sessionKey,
       S2_BASE_N: S2_BASE_N,
       emotionState: emotionState,
       computeInterest: computeInterest,

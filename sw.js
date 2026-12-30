@@ -1,7 +1,7 @@
 /* 반짝반짝 한글 놀이 — 최소 네트워크 우선 서비스 워커
  * 온라인일 때는 항상 최신 파일을 받아오고(업데이트 즉시 반영),
  * 오프라인일 때만 마지막으로 받아 둔 사본을 보여 줍니다. */
-var CACHE = 'hangul-play-v1';
+var CACHE = 'hangul-play-v2';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
